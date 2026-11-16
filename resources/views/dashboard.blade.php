@@ -6,7 +6,7 @@
     <!-- Page Header & Date Picker -->
     <div class="page-header">
         <div>
-            <h1 class="page-title">Ringkasan Dashboard</h1>
+            <h1 class="page-title">Anggaran Seluruh Kegiatan</h1>
             <p class="page-subtitle">Pantau aktivitas, statistik kegiatan, dan capaian kinerja secara real-time.</p>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -24,7 +24,7 @@
         <div class="col-12 col-md-4">
             <div class="card alert-green-card">
                 <div>
-                    <span class="alert-green-badge">Pembaruan Sistem</span>
+                    <span class="alert-green-badge">Anggaran Kegiatan</span>
                     <div class="alert-green-date">{{ date('d F Y') }}</div>
                     <div class="alert-green-text">Target capaian kegiatan bulan ini meningkat 24% dari periode sebelumnya.</div>
                 </div>
@@ -39,7 +39,7 @@
             <div class="card card-stat d-flex flex-column justify-content-between">
                 <div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <span class="stat-label">Total Kegiatan Selesai</span>
+                        <span class="stat-label">Anggaran Terealisasi</span>
                         <button class="card-more-btn" type="button"><i class="bi bi-three-dots"></i></button>
                     </div>
                     <div class="stat-value">1,284</div>
@@ -58,7 +58,7 @@
             <div class="card card-stat d-flex flex-column justify-content-between">
                 <div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <span class="stat-label">Menunggu Verifikasi</span>
+                        <span class="stat-label">Anggaran Tersisa</span>
                         <button class="card-more-btn" type="button"><i class="bi bi-three-dots"></i></button>
                     </div>
                     <div class="stat-value">42</div>

@@ -16,29 +16,89 @@
                 </a>
             </li>
 
-            <!-- Contoh Menu Dropdown / Submenu -->
-            <li class="sidebar-menu-item">
-                <a href="#submenuData" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="submenuData" class="sidebar-menu-link">
-                    <i class="bi bi-folder2-open"></i>
-                    <span>Master Data</span>
-                    <i class="bi bi-chevron-down dropdown-caret"></i>
-                </a>
-                <div class="collapse" id="submenuData">
-                    <ul class="sidebar-submenu">
-                        <li><a href="#" class="sidebar-submenu-link">Data Pegawai</a></li>
-                        <li><a href="#" class="sidebar-submenu-link">Data Kegiatan</a></li>
-                        <li><a href="#" class="sidebar-submenu-link">Unit Kerja</a></li>
+ <!-- DOKUMEN ANGGARAN -->
+<li class="sidebar-menu-item">
+    <a href="#submenuDokumen"
+       data-bs-toggle="collapse"
+       role="button"
+       aria-expanded="false"
+       aria-controls="submenuDokumen"
+       class="sidebar-menu-link">
+
+        <i class="bi bi-folder2-open"></i>
+        <span>Anggaran</span>
+        <i class="bi bi-chevron-down dropdown-caret"></i>
+    </a>
+
+    <div class="collapse" id="submenuDokumen">
+        <ul class="sidebar-submenu">
+            <li><a href="#" class="sidebar-submenu-link">Lihat Anggaran</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Pengajuan Revisi</a></li>
+        </ul>
+    </div>
+</li>
+
+
+<!-- REALISASI ANGGARAN -->
+<li class="sidebar-menu-item">
+    <a href="#submenuRealisasi"
+       data-bs-toggle="collapse"
+       role="button"
+       aria-expanded="false"
+       aria-controls="submenuRealisasi"
+       class="sidebar-menu-link">
+
+        <i class="bi bi-folder2-open"></i>
+        <span>Realisasi Anggaran</span>
+        <i class="bi bi-chevron-down dropdown-caret"></i>
+    </a>
+
+    <div class="collapse" id="submenuRealisasi">
+        <ul class="sidebar-submenu">
+            <li><a href="#" class="sidebar-submenu-link">Input Realisasi</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Data Kegiatan</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Unit Kerja</a></li>
+        </ul>
+    </div>
+</li>
+
+
+<!-- ALOKASI ANGGARAN -->
+<li class="sidebar-menu-item">
+    <a href="#submenuAlokasi"
+       data-bs-toggle="collapse"
+       role="button"
+       aria-expanded="false"
+       aria-controls="submenuAlokasi"
+       class="sidebar-menu-link">
+
+        <i class="bi bi-folder2-open"></i>
+        <span>SPJ</span>
+        <i class="bi bi-chevron-down dropdown-caret"></i>
+    </a>
+
+    <div class="collapse" id="submenuAlokasi">
+        <ul class="sidebar-submenu">
+            <li><a href="#" class="sidebar-submenu-link">Pemeriksaan Revisi</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Ubah Status SPJ</a></li>
+        </ul>
+    </div>
+</li>
                     </ul>
                 </div>
-            </li>
-
             <li class="sidebar-menu-item">
                 <a href="#" class="sidebar-menu-link">
                     <i class="bi bi-bar-chart-line"></i>
-                    <span>Laporan & Statistik</span>
-                    <span class="sidebar-menu-badge">Baru</span>
+                    <span>Alokasi Anggaran</span>
                 </a>
             </li>
+             <li class="sidebar-menu-item">
+                <a href="#" class="sidebar-menu-link">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Persetujuan Alokasi</span>
+                </a>
+            </li>
+
         </ul>
     </div>
 

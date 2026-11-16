@@ -82,43 +82,20 @@
                 </div>
 
                 <!-- Hero Visual: Mock dashboard preview -->
-                <div class="col-lg-6">
-                    <div class="hero-visual ms-lg-4">
-                        <div class="hero-floating-chip">
-                            <i class="bi bi-graph-up-arrow"></i> +24.5%
+                 <!-- HERO IMAGE / FOTO IMO -->
+                     <div class="hero-visual">
+            <img src="{{ asset('assets/images/POTO.jpeg') }}"
+                 alt="Integrated Money Organization BPS Kabupaten Nagan Raya">
+            <span>IMO BPS</span>
+        </div>
+               
+               
+
+                            </div>
+                            
                         </div>
 
-                        <div class="hero-visual-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="stat-label mb-1">Lorem Ipsum Dolor</div>
-                                    <div class="stat-value-amount">1,284</div>
-                                </div>
-                                <span class="trend-badge trend-up">
-                                    <i class="bi bi-arrow-up-right"></i> 12.5%
-                                </span>
-                            </div>
-                            <div class="hero-bar-group">
-                                <div class="hero-bar" style="height: 45%"></div>
-                                <div class="hero-bar lime" style="height: 65%"></div>
-                                <div class="hero-bar" style="height: 50%"></div>
-                                <div class="hero-bar lime" style="height: 80%"></div>
-                                <div class="hero-bar" style="height: 60%"></div>
-                                <div class="hero-bar lime" style="height: 95%"></div>
-                                <div class="hero-bar" style="height: 70%"></div>
-                            </div>
-                        </div>
-
-                        <div class="hero-visual-card">
-                            <div class="d-flex align-items-center gap-3">
-                                <img src="{{ asset('assets/images/user_1.jpg') }}" alt="User" class="table-user-avatar">
-                                <div class="flex-grow-1">
-                                    <div class="table-user-name">Lorem Ipsum</div>
-                                    <div class="table-user-sub">Consectetur adipiscing elit</div>
-                                </div>
-                                <span class="badge-table success">Selesai</span>
-                            </div>
-                        </div>
+                       
                     </div>
                 </div>
             </div>
