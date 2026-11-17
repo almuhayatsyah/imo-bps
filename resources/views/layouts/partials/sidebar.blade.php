@@ -84,25 +84,11 @@
         </ul>
     </div>
 </li>
-                    </ul>
-                </div>
-            <li class="sidebar-menu-item">
-                <a href="#" class="sidebar-menu-link">
-                    <i class="bi bi-bar-chart-line"></i>
-                    <span>Alokasi Anggaran</span>
-                </a>
-            </li>
-             <li class="sidebar-menu-item">
-                <a href="#" class="sidebar-menu-link">
-                    <i class="bi bi-bar-chart-line"></i>
-                    <span>Persetujuan Alokasi</span>
-                </a>
-            </li>
-
+              
         </ul>
-    </div>
 
     <!-- Settings / System Section -->
+
     <div class="sidebar-menu-section">
         <div class="sidebar-menu-title">Pengaturan</div>
         <ul class="sidebar-menu-list">

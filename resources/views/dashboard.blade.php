@@ -7,7 +7,7 @@
     <div class="page-header">
         <div>
             <h1 class="page-title">Anggaran Seluruh Kegiatan</h1>
-            <p class="page-subtitle">Pantau aktivitas, statistik kegiatan, dan capaian kinerja secara real-time.</p>
+            <p class="page-subtitle">Pantau seluruh anggaran kegiatan secara real-time.</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" id="date-picker-trigger" class="btn-date-picker">
@@ -26,10 +26,10 @@
                 <div>
                     <span class="alert-green-badge">Anggaran Kegiatan</span>
                     <div class="alert-green-date">{{ date('d F Y') }}</div>
-                    <div class="alert-green-text">Target capaian kegiatan bulan ini meningkat 24% dari periode sebelumnya.</div>
+                    <div class="alert-green-text">Anggaran Seluruh Kegiatan</div>
                 </div>
                 <a href="#" class="alert-green-link">
-                    Lihat Detail Laporan <i class="bi bi-arrow-right"></i>
+                    Lihat Detail Anggaran <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
