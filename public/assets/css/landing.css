@@ -1235,23 +1235,49 @@ html {
     }
 }
 
-.sidebar-menu {
-  display: flex;
-  flex-direction: column;
-  height: 100vh; /* atau 100% dari parent */
-  overflow: hidden; /* Mencegah seluruh sidebar ikut scroll */
+
+/* SIDEBAR UTAMA */
+.sidebar-wrapper {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
 }
 
-.sidebar-menu {
-  flex: 1;
-  overflow-y: auto; /* Mengaktifkan scroll vertikal khusus bagian menu */
+/* LOGO TETAP DI ATAS */
+.sidebar-brand {
+    flex-shrink: 0;
 }
 
-/* Opsional: Mempercantik scrollbar */
-.sidebar-menu::-webkit-scrollbar {
-  width: 5px;
+/* AREA MENU BISA DI-SCROLL */
+.sidebar-scroll-area {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #365b4c transparent;
 }
-.sidebar-menu::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+
+/* SCROLLBAR CHROME */
+.sidebar-scroll-area::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb {
+    background: #365b4c;
+    border-radius: 10px;
+}
+
+/* PROFIL TETAP DI BAWAH */
+.sidebar-profile {
+    flex-shrink: 0;
 }

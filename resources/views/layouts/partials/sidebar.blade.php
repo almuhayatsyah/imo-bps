@@ -16,6 +16,8 @@
                 </a>
             </li>
 
+
+
  <!-- DOKUMEN ANGGARAN -->
 <li class="sidebar-menu-item">
     <a href="#submenuDokumen"
@@ -34,6 +36,7 @@
         <ul class="sidebar-submenu">
             <li><a href="#" class="sidebar-submenu-link">Lihat Anggaran</a></li>
             <li><a href="#" class="sidebar-submenu-link">Pengajuan Revisi</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Pemeriksaan Revisi</a></li>
         </ul>
     </div>
 </li>
@@ -56,7 +59,7 @@
     <div class="collapse" id="submenuRealisasi">
         <ul class="sidebar-submenu">
             <li><a href="#" class="sidebar-submenu-link">Input Realisasi</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Data Kegiatan</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Lihat Realisasi</a></li>
             <li><a href="#" class="sidebar-submenu-link">Unit Kerja</a></li>
         </ul>
     </div>
@@ -79,8 +82,8 @@
 
     <div class="collapse" id="submenuAlokasi">
         <ul class="sidebar-submenu">
-            <li><a href="#" class="sidebar-submenu-link">Pemeriksaan Revisi</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Ubah Status SPJ</a></li>
+            <li><a href="#" class="sidebar-submenu-link">Input SPJ</a></li>
+            <li><a href="#" class="sidebar-submenu-link"> Status SPJ</a></li>
         </ul>
     </div>
 </li>

@@ -96,7 +96,7 @@
         <div class="dropdown">
             <button type="button" class="navbar-profile-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                 <img src="{{ asset('assets/images/avatar.png') }}" alt="Profile" class="navbar-profile-img">
-                <span class="navbar-profile-name d-none d-sm-inline">{{ auth()->user()->name ?? 'Administrator' }}</span>
+                <span class="navbar-profile-name d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin' }}</span>
                 <i class="bi bi-chevron-down navbar-profile-caret d-none d-sm-inline"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
