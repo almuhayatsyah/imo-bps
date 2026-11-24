@@ -3,20 +3,20 @@
 @section('title', 'Login')
 
 @section('content')
-    <div class="login-card">
+    <div class="login-card" style="max-width: 470px;">
         <!-- Brand Header -->
-        <a href="{{ url('/') }}" class="login-brand">
+        <a href="{{ route('home') }}" class="login-brand">
             <x-app-logo />
             <x-brand-title />
         </a>
 
-        <h1 class="login-title">Selamat Datang Kembali</h1>
-        <p class="login-subtitle">Silakan masuk menggunakan akun Anda untuk melanjutkan.</p>
+        <h1 class="login-title">Masuk ke Sistem IMO</h1>
+        <p class="login-subtitle">BPS Kabupaten Nagan Raya — Kelola anggaran POK dengan transparan & cepat.</p>
 
         <form id="loginForm" action="{{ route('dashboard') }}" method="GET" novalidate>
-            <!-- Email / Username Input -->
+            <!-- Email / NIP Input -->
             <div class="login-form-group">
-                <label for="email" class="login-form-label">Alamat Email / NIP</label>
+                <label for="email" class="login-form-label">Alamat Email BPS / NIP</label>
                 <div class="login-input-group">
                     <input
                         type="email"
@@ -28,7 +28,7 @@
                     >
                     <i class="bi bi-envelope input-icon"></i>
                 </div>
-                <div class="invalid-feedback">Harap masukkan alamat email yang valid.</div>
+                <div class="invalid-feedback">Harap masukkan alamat email BPS yang valid.</div>
             </div>
 
             <!-- Password Input -->
@@ -51,7 +51,7 @@
                 <div class="invalid-feedback">Kata sandi wajib diisi.</div>
             </div>
 
-            <!-- Remember Me & Forgot Password -->
+            <!-- Remember Me -->
             <div class="login-options">
                 <label class="custom-control-label">
                     <input type="checkbox" name="remember" class="custom-checkbox-input">
@@ -67,9 +67,35 @@
             </button>
         </form>
 
+        <!-- Demo Quick Access Divider -->
+        <div class="login-divider">Akses Demo Cepat (Tanpa Database)</div>
+
+        <div class="d-flex flex-column gap-2">
+            <a href="{{ route('dashboard') }}" class="btn-demo-role btn-demo-admin">
+                <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-shield-lock-fill fs-5"></i>
+                    <span>
+                        <span class="d-block">Masuk sebagai Admin Keuangan</span>
+                        <small class="fw-normal opacity-75">Akses Master POK, Verifikasi Realisasi & SPJ</small>
+                    </span>
+                </span>
+                <i class="bi bi-arrow-right-circle fs-5"></i>
+            </a>
+
+            <a href="{{ route('pegawai.dashboard') }}" class="btn-demo-role btn-demo-pegawai">
+                <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-people-fill fs-5"></i>
+                    <span>
+                        <span class="d-block">Masuk sebagai Pegawai Tim</span>
+                        <small class="fw-normal opacity-75">Portal Tim Neraca Produksi, Keranjang & SPJ</small>
+                    </span>
+                </span>
+                <i class="bi bi-arrow-right-circle fs-5"></i>
+            </a>
+        </div>
+
         <p class="login-footer-text mt-4">
-            Kembali ke <a href="{{ route('dashboard') }}">Halaman Dashboard</a>
+            <a href="{{ route('home') }}"><i class="bi bi-arrow-left me-1"></i> Kembali ke Landing Page</a>
         </p>
     </div>
 @endsection
-

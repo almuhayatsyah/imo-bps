@@ -6,7 +6,7 @@
         </span>
         <span class="footer-separator">|</span>
         <span class="footer-copy">
-            &copy; {{ date('Y') }} Badan Pusat Statistik. Dibuat dengan <i class="bi bi-heart-fill text-danger footer-heart"></i>
+            &copy; {{ date('Y') }} || Devloper By Pranata Komputer Maganghub <i class="bi bi-heart-fill text-danger footer-heart"></i>
         </span>
     </div>
     <div class="footer-right">

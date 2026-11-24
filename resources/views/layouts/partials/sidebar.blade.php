@@ -16,101 +16,104 @@
                 </a>
             </li>
 
+            <!-- ANGGARAN -->
+            @php $anggaranActive = request()->routeIs('anggaran.*'); @endphp
+            <li class="sidebar-menu-item">
+                <a href="#submenuDokumen"
+                   data-bs-toggle="collapse"
+                   role="button"
+                   aria-expanded="{{ $anggaranActive ? 'true' : 'false' }}"
+                   aria-controls="submenuDokumen"
+                   class="sidebar-menu-link {{ $anggaranActive ? 'active' : '' }}">
+                    <i class="bi bi-wallet2"></i>
+                    <span>Anggaran</span>
+                    <i class="bi bi-chevron-down dropdown-caret"></i>
+                </a>
 
+                <div class="collapse {{ $anggaranActive ? 'show' : '' }}" id="submenuDokumen">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('anggaran.index') }}" class="sidebar-submenu-link {{ request()->routeIs('anggaran.index') ? 'text-white fw-bold' : '' }}">
+                                Lihat Anggaran (POK)
+                            </a>
+                        </li>
+                        <li><a href="{{ route('anggaran.index') }}" class="sidebar-submenu-link">Mapping Tim PIC</a></li>
+                    </ul>
+                </div>
+            </li>
 
- <!-- DOKUMEN ANGGARAN -->
-<li class="sidebar-menu-item">
-    <a href="#submenuDokumen"
-       data-bs-toggle="collapse"
-       role="button"
-       aria-expanded="false"
-       aria-controls="submenuDokumen"
-       class="sidebar-menu-link">
+            <!-- REALISASI ANGGARAN -->
+            @php $realisasiActive = request()->routeIs('realisasi.*'); @endphp
+            <li class="sidebar-menu-item">
+                <a href="#submenuRealisasi"
+                   data-bs-toggle="collapse"
+                   role="button"
+                   aria-expanded="{{ $realisasiActive ? 'true' : 'false' }}"
+                   aria-controls="submenuRealisasi"
+                   class="sidebar-menu-link {{ $realisasiActive ? 'active' : '' }}">
+                    <i class="bi bi-cash-coin"></i>
+                    <span>Realisasi Anggaran</span>
+                    <span class="sidebar-menu-badge">2</span>
+                </a>
 
-        <i class="bi bi-folder2-open"></i>
-        <span>Anggaran</span>
-        <i class="bi bi-chevron-down dropdown-caret"></i>
-    </a>
+                <div class="collapse {{ $realisasiActive ? 'show' : '' }}" id="submenuRealisasi">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('realisasi.index') }}" class="sidebar-submenu-link {{ request()->routeIs('realisasi.index') ? 'text-white fw-bold' : '' }}">
+                                Verifikasi &amp; Pencairan
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
 
-    <div class="collapse" id="submenuDokumen">
-        <ul class="sidebar-submenu">
-            <li><a href="#" class="sidebar-submenu-link">Lihat Anggaran</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Pengajuan Revisi</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Pemeriksaan Revisi</a></li>
+            <!-- SPJ -->
+            @php $spjActive = request()->routeIs('spj.*'); @endphp
+            <li class="sidebar-menu-item">
+                <a href="#submenuAlokasi"
+                   data-bs-toggle="collapse"
+                   role="button"
+                   aria-expanded="{{ $spjActive ? 'true' : 'false' }}"
+                   aria-controls="submenuAlokasi"
+                   class="sidebar-menu-link {{ $spjActive ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-check"></i>
+                    <span>SPJ</span>
+                    <i class="bi bi-chevron-down dropdown-caret"></i>
+                </a>
+
+                <div class="collapse {{ $spjActive ? 'show' : '' }}" id="submenuAlokasi">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('spj.index') }}" class="sidebar-submenu-link {{ request()->routeIs('spj.index') ? 'text-white fw-bold' : '' }}">
+                                Verifikasi SPJ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
         </ul>
     </div>
-</li>
 
-
-<!-- REALISASI ANGGARAN -->
-<li class="sidebar-menu-item">
-    <a href="#submenuRealisasi"
-       data-bs-toggle="collapse"
-       role="button"
-       aria-expanded="false"
-       aria-controls="submenuRealisasi"
-       class="sidebar-menu-link">
-
-        <i class="bi bi-folder2-open"></i>
-        <span>Realisasi Anggaran</span>
-        <i class="bi bi-chevron-down dropdown-caret"></i>
-    </a>
-
-    <div class="collapse" id="submenuRealisasi">
-        <ul class="sidebar-submenu">
-            <li><a href="#" class="sidebar-submenu-link">Input Realisasi</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Lihat Realisasi</a></li>
-            <li><a href="#" class="sidebar-submenu-link">Unit Kerja</a></li>
-        </ul>
-    </div>
-</li>
-
-
-<!-- ALOKASI ANGGARAN -->
-<li class="sidebar-menu-item">
-    <a href="#submenuAlokasi"
-       data-bs-toggle="collapse"
-       role="button"
-       aria-expanded="false"
-       aria-controls="submenuAlokasi"
-       class="sidebar-menu-link">
-
-        <i class="bi bi-folder2-open"></i>
-        <span>SPJ</span>
-        <i class="bi bi-chevron-down dropdown-caret"></i>
-    </a>
-
-    <div class="collapse" id="submenuAlokasi">
-        <ul class="sidebar-submenu">
-            <li><a href="#" class="sidebar-submenu-link">Input SPJ</a></li>
-            <li><a href="#" class="sidebar-submenu-link"> Status SPJ</a></li>
-        </ul>
-    </div>
-</li>
-              
-        </ul>
-
-    <!-- Settings / System Section -->
-
+    <!-- Navigation & Switch Role Section -->
     <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Pengaturan</div>
+        <div class="sidebar-menu-title">Akses &amp; Portal</div>
         <ul class="sidebar-menu-list">
             <li class="sidebar-menu-item">
-                <a href="#" class="sidebar-menu-link">
-                    <i class="bi bi-people"></i>
-                    <span>Manajemen User</span>
+                <a href="{{ route('pegawai.dashboard') }}" class="sidebar-menu-link">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Portal Pegawai Tim</span>
                 </a>
             </li>
             <li class="sidebar-menu-item">
-                <a href="#" class="sidebar-menu-link">
-                    <i class="bi bi-gear"></i>
-                    <span>Pengaturan Sistem</span>
+                <a href="{{ route('home') }}" class="sidebar-menu-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Landing Page</span>
                 </a>
             </li>
             <li class="sidebar-menu-item">
                 <a href="{{ route('login') }}" class="sidebar-menu-link">
                     <i class="bi bi-box-arrow-in-right"></i>
-                    <span>Halaman Login</span>
+                    <span>Keluar / Login</span>
                 </a>
             </li>
         </ul>
@@ -118,11 +121,12 @@
 
     <!-- Bottom User Profile Card -->
     <div class="sidebar-profile">
-        <img src="{{ asset('assets/images/avatar.png') }}" alt="User Avatar" class="sidebar-profile-img">
+        <div class="sidebar-profile-img d-flex align-items-center justify-content-center text-white-50">
+            <i class="bi bi-person fs-5"></i>
+        </div>
         <div class="sidebar-profile-info">
-            <div class="sidebar-profile-name">{{ auth()->user()->name ?? 'Administrator' }}</div>
-            <div class="sidebar-profile-email">{{ auth()->user()->email ?? 'admin@bps.go.id' }}</div>
+            <div class="sidebar-profile-name">Lorem Ipsum</div>
+            <div class="sidebar-profile-email">Lorem Ipsum Dolor</div>
         </div>
     </div>
 </aside>
-

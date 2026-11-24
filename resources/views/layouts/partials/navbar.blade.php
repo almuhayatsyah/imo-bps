@@ -18,21 +18,26 @@
                 <span>Aksi Cepat</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-quick-action">
-                <li><h6 class="dropdown-header">Pintasan Baru</h6></li>
+                <li><h6 class="dropdown-header">Pintasan Admin Keuangan</h6></li>
                 <li>
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-file-earmark-plus"></i> Input Data Baru
+                    <a class="dropdown-item" href="{{ route('anggaran.index') }}">
+                        <i class="bi bi-file-earmark-spreadsheet"></i> Lihat &amp; Import POK
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-person-plus"></i> Tambah Pengguna
+                    <a class="dropdown-item" href="{{ route('realisasi.index') }}">
+                        <i class="bi bi-cash-coin"></i> Antrean Pencairan Dana
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="{{ route('spj.index') }}">
+                        <i class="bi bi-file-earmark-check"></i> Verifikasi Bukti SPJ
                     </a>
                 </li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-cloud-arrow-down"></i> Unduh Laporan
+                    <a class="dropdown-item" href="{{ route('pegawai.dashboard') }}">
+                        <i class="bi bi-person-badge"></i> Beralih ke Portal Pegawai
                     </a>
                 </li>
             </ul>
@@ -41,8 +46,8 @@
 
     <!-- Center Navbar: Search Bar -->
     <div class="navbar-search-wrapper">
-        <form action="#" method="GET">
-            <input type="text" name="q" class="navbar-search-input" placeholder="Cari data, laporan, atau menu...">
+        <form action="{{ route('anggaran.index') }}" method="GET">
+            <input type="text" name="q" class="navbar-search-input" placeholder="Cari kode MAK, kegiatan, atau tim kerja...">
             <button type="submit" class="navbar-search-btn" aria-label="Search">
                 <i class="bi bi-search"></i>
             </button>
@@ -64,51 +69,53 @@
             </button>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-notification p-0">
                 <div class="notification-header">
-                    <h6 class="notification-title">Notifikasi</h6>
-                    <button type="button" class="btn-clear-all">Tandai Dibaca</button>
+                    <h6 class="notification-title">Notifikasi Keuangan</h6>
+                    <button type="button" class="btn-clear-all" onclick="showImoToast('Semua notifikasi ditandai telah dibaca.', 'info')">Tandai Dibaca</button>
                 </div>
                 <div class="notification-list">
-                    <a href="#" class="notification-item">
+                    <a href="{{ route('realisasi.index') }}" class="notification-item">
                         <div class="notification-icon bg-lime-accent text-dark">
-                            <i class="bi bi-check2-circle"></i>
+                            <i class="bi bi-send-check"></i>
                         </div>
                         <div class="notification-content">
-                            <p class="notification-text"><strong>Laporan Bulanan</strong> berhasil diverifikasi.</p>
-                            <span class="notification-time">5 menit yang lalu</span>
+                            <p class="notification-text"><strong>Tim Neraca Produksi</strong> mengajukan dana SKTNP Rp 2.692.000.</p>
+                            <span class="notification-time">10 menit yang lalu</span>
                         </div>
                         <span class="notification-unread-dot"></span>
                     </a>
-                    <a href="#" class="notification-item">
+                    <a href="{{ route('spj.index') }}" class="notification-item">
                         <div class="notification-icon bg-forest-medium text-white">
-                            <i class="bi bi-person-check"></i>
+                            <i class="bi bi-file-earmark-check"></i>
                         </div>
                         <div class="notification-content">
-                            <p class="notification-text">Pengguna baru ditambahkan ke sistem.</p>
+                            <p class="notification-text"><strong>Tim Statistik Sosial</strong> mengunggah berkas SPJ Podes.</p>
                             <span class="notification-time">1 jam yang lalu</span>
                         </div>
                     </a>
                 </div>
-                <a href="#" class="notification-footer">Lihat Semua Notifikasi</a>
+                <a href="{{ route('realisasi.index') }}" class="notification-footer">Lihat Semua Antrean</a>
             </div>
         </div>
 
         <!-- User Profile Dropdown -->
         <div class="dropdown">
             <button type="button" class="navbar-profile-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="{{ asset('assets/images/avatar.png') }}" alt="Profile" class="navbar-profile-img">
-                <span class="navbar-profile-name d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin' }}</span>
+                <div class="navbar-profile-img d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
+                    <i class="bi bi-person fs-5"></i>
+                </div>
+                <span class="navbar-profile-name d-none d-sm-inline">Lorem Ipsum</span>
                 <i class="bi bi-chevron-down navbar-profile-caret d-none d-sm-inline"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
-                <li><h6 class="dropdown-header">Akun Saya</h6></li>
+                <li><h6 class="dropdown-header">Lorem Ipsum</h6></li>
                 <li>
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-person"></i> Profil Saya
+                    <a class="dropdown-item" href="{{ route('pegawai.dashboard') }}">
+                        <i class="bi bi-arrow-left-right"></i> Mode Pegawai Tim
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-gear"></i> Pengaturan
+                    <a class="dropdown-item" href="{{ route('home') }}">
+                        <i class="bi bi-house"></i> Landing Page
                     </a>
                 </li>
                 <li><hr class="dropdown-divider"></li>
@@ -121,4 +128,3 @@
         </div>
     </div>
 </header>
-

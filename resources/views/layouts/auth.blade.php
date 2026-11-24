@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Login') - {{ config('app.name', 'IMO BPS') }}</title>
+    <title>@yield('title', 'Login') - IMO BPS Kabupaten Nagan Raya</title>
 
     @include('layouts.partials.favicon')
 
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/libs/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/imo-modules.css') }}">
 
     @stack('styles')
 </head>
@@ -33,4 +34,3 @@
     @stack('scripts')
 </body>
 </html>
-

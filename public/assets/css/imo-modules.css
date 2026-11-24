@@ -1,0 +1,438 @@
+/*
+========================================================================
+   IMO BPS KABUPATEN NAGAN RAYA - MODULE & PROTOTYPE STYLES
+   Selaras dengan skema warna hijau gelap BPS (#0B3B2D) & Spark Admin
+========================================================================
+*/
+
+:root {
+    --bps-green-dark: #0B3B2D;
+    --bps-green-darker: #06261C;
+    --bps-green-soft: rgba(11, 59, 45, 0.08);
+}
+
+/* Override subtle dark green accents agar konsisten dengan #0B3B2D */
+.sidebar-wrapper {
+    background-color: var(--bps-green-dark);
+}
+
+.alert-green-card,
+.btn-quick-action,
+.btn-custom-primary,
+.btn-login {
+    background-color: var(--bps-green-dark);
+}
+
+.alert-green-card {
+    background: linear-gradient(135deg, #0B3B2D 0%, #072A20 100%);
+}
+
+/* Stat card enhancement */
+.stat-value-money {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.alert-green-card .stat-value-money {
+    color: #ffffff;
+    font-size: 1.75rem;
+}
+
+.stat-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50rem;
+}
+
+.stat-meta-pill.light {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #e2f5ec;
+}
+
+.stat-meta-pill.success {
+    background-color: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.stat-meta-pill.danger {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+/* Code MAK Monospace */
+.mak-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--bps-green-dark);
+    background-color: rgba(11, 59, 45, 0.07);
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Team PIC Badges */
+.badge-pic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-pic.mapped {
+    background-color: rgba(11, 59, 45, 0.1);
+    color: var(--bps-green-dark);
+}
+
+.badge-pic.unmapped {
+    background-color: #f1f5f9;
+    color: #64748b;
+    border: 1px dashed #cbd5e1;
+}
+
+/* Modal Spark Admin Styling */
+.modal-content.modal-imo {
+    border: none;
+    border-radius: var(--radius-xxl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-imo .modal-header {
+    background-color: #f8faf9;
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-imo .modal-header.modal-header-dark {
+    background-color: var(--bps-green-dark);
+    color: #ffffff;
+    border-bottom: none;
+}
+
+.modal-imo .modal-header.modal-header-dark .modal-title {
+    color: #ffffff;
+}
+
+.modal-imo .modal-body {
+    padding: 1.5rem;
+}
+
+.modal-imo .modal-footer {
+    background-color: #f8faf9;
+    border-top: 1px solid var(--border-light);
+    padding: 1rem 1.5rem;
+}
+
+/* Upload Dropzone */
+.imo-dropzone {
+    border: 2px dashed rgba(11, 59, 45, 0.25);
+    border-radius: var(--radius-xl);
+    background-color: #f8faf9;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.imo-dropzone:hover {
+    border-color: var(--bps-green-dark);
+    background-color: rgba(11, 59, 45, 0.04);
+}
+
+.imo-dropzone-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: rgba(11, 59, 45, 0.1);
+    color: var(--bps-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Pagu Progress Cell */
+.pagu-progress-wrap {
+    min-width: 155px;
+}
+
+.pagu-progress-wrap .progress {
+    height: 6px !important;
+    margin-top: 0.35rem;
+}
+
+/* Filter Toolbar */
+.imo-filter-bar {
+    background-color: #ffffff;
+    border-radius: var(--radius-xl);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(11, 19, 15, 0.06);
+    margin-bottom: 1.5rem;
+}
+
+/* Horizontal Stepper (Portal Pegawai) */
+.imo-stepper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    padding: 1rem 0 0.5rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+}
+
+.imo-step {
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.imo-step::before {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background-color: #e2e8f0;
+    z-index: -1;
+}
+
+.imo-step:first-child::before {
+    display: none;
+}
+
+.imo-step.completed::before,
+.imo-step.active::before {
+    background-color: var(--bps-green-dark);
+}
+
+.imo-step-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+    transition: all 0.25s ease;
+}
+
+.imo-step.completed .imo-step-circle {
+    background-color: var(--bps-green-dark);
+    border-color: var(--bps-green-dark);
+    color: var(--brand-lime);
+}
+
+.imo-step.active .imo-step-circle {
+    background-color: var(--brand-lime);
+    border-color: var(--bps-green-dark);
+    color: var(--bps-green-dark);
+    box-shadow: 0 0 0 6px rgba(180, 241, 5, 0.28);
+    transform: scale(1.08);
+}
+
+.imo-step-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+    line-height: 1.3;
+}
+
+.imo-step.completed .imo-step-label,
+.imo-step.active .imo-step-label {
+    color: var(--bps-green-dark);
+}
+
+/* Red SPJ Warning Banner */
+.spj-warning-banner {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border: 1px solid #fecaca;
+    border-left: 5px solid #ef4444;
+    border-radius: var(--radius-xl);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+/* E-Commerce Cart Item Card (Portal Pegawai /pegawai/ajukan) */
+.cart-item-card {
+    background-color: #ffffff;
+    border: 1.5px solid rgba(11, 19, 15, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem 1.5rem;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+.cart-item-card:hover:not(.is-locked) {
+    border-color: rgba(11, 59, 45, 0.35);
+    box-shadow: var(--shadow-md);
+}
+
+.cart-item-card.is-selected {
+    border-color: var(--bps-green-dark);
+    background-color: #fafdfb;
+    box-shadow: 0 6px 20px rgba(11, 59, 45, 0.08);
+}
+
+.cart-item-card.is-locked {
+    background-color: #fff5f5;
+    border-color: #fecaca;
+    opacity: 0.92;
+}
+
+.cart-item-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    background-color: rgba(11, 59, 45, 0.08);
+    color: var(--bps-green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.cart-item-card.is-locked .cart-item-icon {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(11, 59, 45, 0.2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.qty-stepper-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background-color: #f8faf9;
+    color: var(--bps-green-dark);
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.qty-stepper-btn:hover:not(:disabled) {
+    background-color: var(--bps-green-dark);
+    color: #ffffff;
+}
+
+.qty-stepper-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.qty-stepper-input {
+    width: 52px;
+    height: 34px;
+    border: none;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    outline: none;
+    background: transparent;
+}
+
+.cart-summary-sticky {
+    position: sticky;
+    top: 100px;
+}
+
+/* Preview Bukti Lampiran Dummy Box */
+.bukti-preview-box {
+    background-color: #f8faf9;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+}
+
+/* Demo Quick Login Buttons */
+.btn-demo-role {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1.5px solid transparent;
+}
+
+.btn-demo-admin {
+    background-color: rgba(11, 59, 45, 0.08);
+    border-color: rgba(11, 59, 45, 0.2);
+    color: var(--bps-green-dark);
+}
+
+.btn-demo-admin:hover {
+    background-color: var(--bps-green-dark);
+    color: #ffffff;
+}
+
+.btn-demo-pegawai {
+    background-color: rgba(180, 241, 5, 0.2);
+    border-color: rgba(11, 59, 45, 0.15);
+    color: var(--bps-green-dark);
+}
+
+.btn-demo-pegawai:hover {
+    background-color: var(--brand-lime);
+    color: var(--bps-green-dark);
+    transform: translateY(-1px);
+}
+
+/* Toast Notification Container */
+.imo-toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1090;
+}
+
+/* Table row selected highlight */
+tr.row-checked {
+    background-color: rgba(180, 241, 5, 0.09) !important;
+}
+
+tr.row-blocked {
+    background-color: rgba(239, 68, 68, 0.03);
+}

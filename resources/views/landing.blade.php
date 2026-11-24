@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'IMO BPS') }} - Lorem Ipsum Dolor Sit Amet</title>
+    <title>IMO — Integrated Management Organization | BPS Kabupaten Nagan Raya</title>
 
     @include('layouts.partials.favicon')
 
@@ -14,6 +14,89 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/imo-modules.css') }}">
+
+    <style>
+        .landing-hero {
+            background: linear-gradient(135deg, #0B3B2D 0%, #06251C 100%) !important;
+        }
+        .landing-navbar.scrolled {
+            background-color: rgba(11, 59, 45, 0.96) !important;
+        }
+        .hero-photo-frame {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .hero-photo-frame img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-photo-caption {
+            background: rgba(11, 59, 45, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .team-finance-card {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 1.75rem 1.5rem;
+            height: 100%;
+            border: 1px solid rgba(11, 59, 45, 0.08);
+            box-shadow: 0 10px 30px rgba(11, 19, 15, 0.04);
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+        .team-finance-card:hover {
+            transform: translateY(-6px);
+            border-color: #0B3B2D;
+            box-shadow: 0 20px 45px rgba(11, 59, 45, 0.1);
+        }
+        .team-avatar-ring {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #0B3B2D, #B4F105);
+            margin: 0 auto 1rem;
+        }
+        .team-avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background-color: #e9efef;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .team-role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background-color: rgba(11, 59, 45, 0.1);
+            color: #0B3B2D;
+            margin-bottom: 0.75rem;
+        }
+        .feature-icon {
+            background-color: #0B3B2D !important;
+        }
+    </style>
 </head>
 <body class="landing-body">
 
@@ -33,15 +116,15 @@
 
             <div class="collapse navbar-collapse" id="landingNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#beranda"></a></li>
-                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#fitur"></a></li>
-                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#tentang"></a></li>
-                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#kontak"></a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#daftar-disetujui">Pengajuan Disetujui</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#tentang-sistem">Tentang Sistem</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#tim-keuangan">Tim Keuangan</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#lokasi">Lokasi</a></li>
                 </ul>
                 <div class="d-flex gap-2 mt-3 mt-lg-0">
-                    <a href="{{ route('login') }}" class="btn-ghost-light">Masuk</a>
-                    <a href="{{ route('dashboard') }}" class="btn-lime">
-                        Dashboard <i class="bi bi-arrow-right"></i>
+                    <a href="{{ route('login') }}" class="btn-lime">
+                        <i class="bi bi-box-arrow-in-right"></i> Masuk ke Sistem (Login)
                     </a>
                 </div>
             </div>
@@ -49,424 +132,492 @@
     </nav>
 
     <!-- =========================================================
-         HERO
+         HERO SECTION
     ========================================================== -->
     <section class="landing-hero" id="beranda">
         <div class="container">
-            <div class="row align-items-center">
+            <div class="row align-items-center g-5">
                 <div class="col-lg-6">
                     <div class="hero-badge">
-                        <span>BARU</span> Lorem ipsum dolor sit amet
+                        <span>TA 2026</span> Portal Pengelolaan Anggaran Digital BPS
                     </div>
                     <h1 class="hero-title">
-                        <span class="text-integrated">Intergrated</span>
-                        <span class="text-money">Money</span>
-                        <span class="text-organization">organization</span>
-                        <span class="d-block text-white hero-title-sub">BPS Kabupaten Nagan raya</span>
+                        IMO — <span class="text-integrated">Integrated</span>
+                        <span class="text-money">Management</span>
+                        <span class="text-organization">Organization</span>
+                        <span class="d-block text-white hero-title-sub">BPS Kabupaten Nagan Raya</span>
                     </h1>
                     <p class="hero-desc">
-                        Keuangan negara yang baik adalah pengelolaan hak dan kewajiban negara yang dilakukan secara sehat, transparan, dan akuntabel untuk mendorong pertumbuhan ekonomi serta kesejahteraan rakyat. Pengelolaan ini berjalan optimal apabila pemerintah mampu menghimpun pendapatan secara mandiri dan adil, mengalokasikan belanja secara efektif untuk sektor produktif seperti pendidikan, kesehatan, dan infrastruktur, serta menjaga rasio defisit dan utang tetap terkendali dalam batas aman. Di samping itu, seluruh proses perencanaan hingga pelaporan harus diawasi secara ketat dan bebas dari korupsi agar anggaran negara benar-benar berfungsi menjaga stabilitas ekonomi sekaligus mengurangi kemiskinan dan ketimpangan sosial secara berkelanjutan.
+                        Sistem terpadu yang menyederhanakan pengelolaan anggaran POK menjadi alur pengajuan digital yang
+                        <strong class="text-white">transparan, cepat, dan akuntabel</strong> — mulai dari pemetaan pagu tim kerja,
+                        pengajuan dana tanpa kode rumit, verifikasi pencairan, hingga pelacakan SPJ secara real-time.
                     </p>
                     <div class="d-flex gap-3 flex-wrap">
                         <a href="{{ route('login') }}" class="btn-lime">
-                            Mulai Sekarang <i class="bi bi-arrow-right"></i>
+                            Masuk ke Sistem (Login) <i class="bi bi-arrow-right"></i>
                         </a>
-                        <a href="#fitur" class="btn-ghost-light">
-                            <i class="bi bi-play-circle"></i> Pelajari Lebih Lanjut
+                        <a href="#daftar-disetujui" class="btn-ghost-light">
+                            <i class="bi bi-patch-check"></i> Cek Pengajuan Disetujui
                         </a>
                     </div>
 
                     <div class="hero-stats">
-                        
-                    </div>
-                </div>
-
-                <!-- Hero Visual: Mock dashboard preview -->
-                 <!-- HERO IMAGE / FOTO IMO -->
-                     <div class="hero-visual">
-            <img src="{{ asset('assets/images/POTO.jpeg') }}"
-                 alt="Integrated Money Organization BPS Kabupaten Nagan Raya">
-            <span>IMO BPS</span>
-        </div>
-               
-               
-
-                            </div>
-                            
+                        <div>
+                            <div class="hero-stat-value">Rp 7,68 M</div>
+                            <div class="hero-stat-label">Total Pagu POK TA 2026</div>
                         </div>
+                        <div>
+                            <div class="hero-stat-value">18</div>
+                            <div class="hero-stat-label">Kegiatan Satuan Kerja</div>
+                        </div>
+                        <div>
+                            <div class="hero-stat-value">589</div>
+                            <div class="hero-stat-label">Item Detail Anggaran</div>
+                        </div>
+                    </div>
+                </div>
 
-                       
+                <div class="col-lg-6">
+                    <div class="hero-photo-frame">
+                        <img src="{{ asset('assets/images/POTO.jpeg') }}" alt="BPS Kabupaten Nagan Raya">
+                        <div class="hero-photo-caption">
+                            <div>
+                                <div class="text-white fw-bold small">BPS Kabupaten Nagan Raya</div>
+                                <div class="small" style="color: #b7d3c6;">Pengelolaan POK & Realisasi Terintegrasi</div>
+                            </div>
+                            <span class="badge rounded-pill px-3 py-2 fw-bold" style="background-color: var(--brand-lime); color: #0B3B2D;">
+                                <i class="bi bi-shield-check me-1"></i> Akuntabel
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-   <!-- Reusable Premium Table Component -->
-
-<div class="imo-list-page">
-
-    <!-- ==============================
-         DAFTAR STATUS PENGAJUAN HONOR
-    =============================== -->
-    <section class="imo-card">
-
-        <div class="imo-card-header">
-            <div class="imo-heading">
-                <div class="imo-heading-icon">☷</div>
-                <h3>Daftar Status Pengajuan Honor</h3>
-            </div>
-
-            <div class="imo-toolbar">
-                <div class="imo-search">
-                    <span>⌕</span>
-                    <input type="text" placeholder="Cari pegawai...">
-                </div>
-
-                <button class="imo-btn imo-btn-filter">⚲ Filter</button>
-            </div>
-        </div>
-
-        <div class="imo-table-wrapper">
-            <table class="imo-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nomor Antrian</th>
-                        <th>Nama Mitra</th>
-                        <th>Nama Kegiatan</th>
-                        <th>Tanggal</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td><strong>AHP5-001</strong></td>
-                        <td>
-                            <div class="imo-person">
-                                <div class="imo-avatar">BS</div>
-                                <div>
-                                    <strong>Budi Santoso</strong>
-                                    <small>Koordinator Mitra</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td>Survei Sosial Ekonomi Nasional</td>
-                        <td>15 Nov 2026</td>
-                        <td><span class="imo-status selesai">● Selesai</span></td>
-                        <td>
-                            <div class="imo-actions">
-                                <button title="Lihat">◉</button>
-                                
-                            </div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td><strong>AHP5-002</strong></td>
-                        <td>
-                            <div class="imo-person">
-                                <div class="imo-avatar avatar-blue">SA</div>
-                                <div>
-                                    <strong>Siti Aminah</strong>
-                                    <small>Petugas Input Data</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td>Pendataan Potensi Desa (Podes)</td>
-                        <td>15 Nov 2026</td>
-                        <td><span class="imo-status proses">● Proses</span></td>
-                        <td>
-                            <div class="imo-actions">
-                                <button title="Lihat">◉</button>
-                                
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="imo-table-footer">
-            <span>Menampilkan 1 sampai 2 dari 2 entri</span>
-
-            <div class="imo-pagination">
-                <span>Tampilkan:</span>
-                <select>
-                    <option>5</option>
-                    <option>10</option>
-                    <option>20</option>
-                </select>
-                <button disabled>‹</button>
-                <button class="active">1</button>
-                <button>›</button>
-            </div>
-        </div>
-
-    </section>
-
-
-    <!-- ==============================
-         DAFTAR ANTRIAN PENGAJUAN ANGGARAN
-    =============================== -->
-    <section class="imo-card">
-
-        <div class="imo-card-header">
-            <div class="imo-heading">
-                <div class="imo-heading-icon">♟</div>
-                <h3>Daftar Antrian Pengajuan Anggaran</h3>
-            </div>
-
-            <div class="imo-toolbar">
-                <div class="imo-search">
-                    <span>⌕</span>
-                    <input type="text" placeholder="Cari pengajuan...">
-                </div>
-
-                <button class="imo-btn imo-btn-filter">⚲ Filter</button>
-                
-            </div>
-        </div>
-
-        <div class="imo-table-wrapper">
-            <table class="imo-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nomor Antrian</th>
-                        <th>Nama Pengaju</th>
-                        <th>Jenis Anggaran</th>
-                        <th>Tanggal Pengajuan</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td><strong>QA-001</strong></td>
-                        <td>
-                            <div class="imo-person">
-                                <div class="imo-avatar avatar-pink">DA</div>
-                                <div>
-                                    <strong>Dewi Anggraini</strong>
-                                    <small>Bagian Keuangan</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td>Belanja Operasional</td>
-                        <td>14 Nov 2026</td>
-                        <td><span class="imo-status menunggu">● Menunggu</span></td>
-                        <td>
-                            <div class="imo-actions">
-                                <button title="Lihat">◉</button>
-                            
-                            </div>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td><strong>QA-002</strong></td>
-                        <td>
-                            <div class="imo-person">
-                                <div class="imo-avatar avatar-gray">AF</div>
-                                <div>
-                                    <strong>Ahmad Fauzi</strong>
-                                    <small>Bagian Umum</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td>Belanja Modal</td>
-                        <td>13 Nov 2026</td>
-                        <td><span class="imo-status diproses">● Diproses</span></td>
-                        <td>
-                            <div class="imo-actions">
-                                <button title="Lihat">◉</button>
-                                
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="imo-table-footer">
-            <span>Menampilkan 1 sampai 2 dari 2 entri</span>
-
-            <div class="imo-pagination">
-                <span>Tampilkan:</span>
-                <select>
-                    <option>5</option>
-                    <option>10</option>
-                    <option>20</option>
-                </select>
-                <button disabled>‹</button>
-                <button class="active">1</button>
-                <button>›</button>
-            </div>
-        </div>
-
-    </section>
-
-</div>
-
-     <!-- =========================================================
-         TENTANG
+    <!-- =========================================================
+         TABEL PUBLIK: PENGAJUAN TERVERIFIKASI & DISETUJUI
+         Pegawai dapat memantau status persetujuan tanpa perlu login
     ========================================================== -->
-
-<section class="about-section">
-
-    <div class="about-container">
-
-        <!-- KOLOM KIRI: GOOGLE MAPS -->
-        <div class="about-map-column">
-
-            <div class="about-label">
-                <i class="bi bi-info-circle"></i>
-                TENTANG KAMI
+    <section class="landing-section" id="daftar-disetujui" style="padding: 4.5rem 0;">
+        <div class="container">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+                <div>
+                    <span class="section-eyebrow">
+                        <i class="bi bi-patch-check-fill"></i> Papan Transparansi Publik
+                    </span>
+                    <h2 class="section-title mb-2">Daftar Pengajuan Terverifikasi &amp; Disetujui</h2>
+                    <p class="section-desc mb-0">
+                        Pegawai dan tim kerja dapat langsung memantau daftar pengajuan anggaran yang telah diverifikasi dan disetujui
+                        oleh Tim Keuangan <strong>tanpa harus login terlebih dahulu</strong>.
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: rgba(11,59,45,0.1); color: #0B3B2D;">
+                        <i class="bi bi-check-circle-fill me-1 text-success"></i> {{ count($daftarTerverifikasi) }} Pengajuan Disetujui
+                    </span>
+                    <a href="{{ route('login') }}" class="btn-custom btn-custom-primary btn-custom-sm">
+                        <i class="bi bi-box-arrow-in-right"></i> Login untuk Ajukan / Upload SPJ
+                    </a>
+                </div>
             </div>
 
-            <div class="map-container">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.441501442072!2d96.3198743739639!3d4.1332089463178745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303ecf003d3d4bb5%3A0xa2bcc4046d75f29a!2sBPS%20Nagan%20Raya!5e0!3m2!1sid!2sid!4v1794296062472!5m2!1sid!2sid"
-                    loading="lazy"
-                    allowfullscreen=""
-                    referrerpolicy="strict-origin-when-cross-origin">
-                </iframe>
+            <div class="table-card-custom">
+                <!-- Filter Toolbar Publik -->
+                <div class="table-header-control">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button type="button" class="btn-custom btn-custom-primary btn-custom-sm pub-status-btn" data-status="">Semua</button>
+                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Disetujui — Siap Cair">Disetujui (Siap Cair)</button>
+                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Dana Dicairkan">Dana Dicairkan</button>
+                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Selesai">Selesai (SPJ)</button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <select id="pubFilterTim" class="form-select-custom form-control-custom-sm" style="width: auto; min-width: 190px;">
+                            <option value="">Semua Tim Kerja</option>
+                            @foreach ($timFilterPublik as $t)
+                                <option value="{{ $t }}">{{ $t }}</option>
+                            @endforeach
+                        </select>
+                        <div class="table-search-box" style="min-width: 220px;">
+                            <i class="bi bi-search table-search-icon"></i>
+                            <input type="text" id="pubSearchVerif" class="table-search-input" placeholder="Cari kegiatan, kode, atau tim...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Pengajuan Disetujui -->
+                <div class="table-responsive">
+                    <table class="table-custom" id="tablePublikVerifikasi">
+                        <thead>
+                            <tr>
+                                <th>Kode &amp; Tanggal</th>
+                                <th>Tim Kerja &amp; PIC</th>
+                                <th>Nama Kegiatan</th>
+                                <th>Nominal Disetujui</th>
+                                <th>Verifikator</th>
+                                <th>Status Verifikasi</th>
+                                <th class="text-end">Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($daftarTerverifikasi as $item)
+                                <tr data-tim="{{ $item['tim'] }}"
+                                    data-status="{{ $item['status'] }}"
+                                    data-search="{{ strtolower($item['kode'] . ' ' . $item['tim'] . ' ' . $item['pengaju'] . ' ' . $item['kegiatan'] . ' ' . $item['status']) }}"
+                                    data-json='@json($item)'>
+                                    <td>
+                                        <div class="table-order-id">{{ $item['kode'] }}</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">
+                                            <i class="bi bi-calendar-check me-1"></i>{{ $item['tgl_disetujui'] }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="table-user-cell">
+                                            <div class="table-user-avatar d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
+                                                <i class="bi bi-person fs-5"></i>
+                                            </div>
+                                            <div>
+                                                <div class="table-user-name">{{ $item['tim'] }}</div>
+                                                <div class="table-user-sub">{{ $item['pengaju'] }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="white-space: normal; min-width: 240px;">
+                                        <div class="fw-bold small text-dark">{{ $item['kegiatan'] }}</div>
+                                    </td>
+                                    <td class="table-amount">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</td>
+                                    <td>
+                                        <span class="badge-pic mapped">
+                                            <i class="bi bi-shield-check"></i> {{ $item['verifikator'] }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge-table {{ $item['badge'] }}">{{ $item['status'] }}</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm btn-pub-detail">
+                                            <i class="bi bi-eye"></i> Lihat Status
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="pubEmptyState" class="text-center py-5 d-none">
+                    <i class="bi bi-search empty-state-icon d-block mb-2"></i>
+                    <h6 class="fw-bold">Data tidak ditemukan</h6>
+                    <p class="small text-muted mb-0">Coba ubah filter tim kerja, status, atau kata kunci pencarian.</p>
+                </div>
+
+                <div class="table-footer-control">
+                    <span class="table-pagination-info">
+                        Menampilkan <strong id="pubVisibleCount">{{ count($daftarTerverifikasi) }}</strong> dari {{ count($daftarTerverifikasi) }} pengajuan terverifikasi
+                    </span>
+                    <span class="small text-muted">
+                        <i class="bi bi-lock me-1"></i> Kode MAK &amp; dokumen internal hanya dapat diakses setelah login
+                    </span>
+                </div>
             </div>
-
         </div>
+    </section>
 
-        <!-- KOLOM KANAN: INFORMASI BPS -->
-        <div class="about-text-column">
-
-            <h2>
-                BADAN PUSAT STATISTIK KABUPATEN NAGAN RAYA
-            </h2>
-
-            <p>
-                Jl. Paduka yang Mulia Presiden Soekarno - Suka Makmue,
-                Gampong Alue Ie Mameh, Kecamatan Kuala,
-                Kabupaten Nagan Raya. Kode Pos 23661
-            </p>
-
+    <!-- Modal Detail Status Pengajuan Publik -->
+    <div class="modal fade" id="modalPublikDetail" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-imo">
+                <div class="modal-header modal-header-dark">
+                    <div>
+                        <h5 class="modal-title fw-bold">
+                            <i class="bi bi-patch-check-fill me-2 text-lime"></i>Detail Verifikasi Pengajuan
+                        </h5>
+                        <div class="small" style="color: #b7d3c6;" id="pubModalKode">-</div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <div class="small text-muted">Nama Kegiatan</div>
+                        <div class="fw-bold fs-6 text-dark" id="pubModalKegiatan">-</div>
+                    </div>
+                    <div class="row g-3 mb-3 p-3 rounded-3" style="background:#f8faf9;border:1px solid var(--border-light);">
+                        <div class="col-6">
+                            <div class="small text-muted">Tim Kerja / PIC</div>
+                            <div class="fw-bold small text-dark" id="pubModalTim">-</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="small text-muted">Nominal Disetujui</div>
+                            <div class="fw-bold small" style="color:#0B3B2D;" id="pubModalNominal">-</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="small text-muted">Tanggal Disetujui</div>
+                            <div class="fw-semibold small text-dark" id="pubModalTanggal">-</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="small text-muted">Status Terkini</div>
+                            <div id="pubModalStatus">-</div>
+                        </div>
+                    </div>
+                    <div class="alert-custom alert-custom-primary mb-0">
+                        <i class="bi bi-info-circle-fill alert-custom-icon"></i>
+                        <div class="alert-custom-content small" id="pubModalKeterangan">-</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-custom btn-custom-light" data-bs-dismiss="modal">Tutup</button>
+                    <a href="{{ route('login') }}" class="btn-custom btn-custom-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Masuk ke Portal Tim
+                    </a>
+                </div>
+            </div>
         </div>
-
     </div>
 
-</section>
+    <!-- =========================================================
+         TENTANG SISTEM & TUJUAN (4 KARTU KEUNGGULAN)
+    ========================================================== -->
+    <section class="landing-section bg-white" id="tentang-sistem">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow"><i class="bi bi-stars"></i> Tentang Sistem & Tujuan</span>
+                <h2 class="section-title">Satu Platform untuk Seluruh Siklus Anggaran POK</h2>
+                <p class="section-desc mx-auto">
+                    Dirancang khusus untuk menjembatani kebutuhan tim teknis lapangan dan ketelitian tata kelola
+                    tim keuangan BPS Kabupaten Nagan Raya.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                @foreach ($keunggulan as $item)
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi {{ $item['icon'] }}"></i>
+                            </div>
+                            <h3 class="feature-title">{{ $item['title'] }}</h3>
+                            <p class="feature-desc">{{ $item['desc'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PROFIL TIM KEUANGAN BPS KABUPATEN NAGAN RAYA
+    ========================================================== -->
+    <section class="landing-section" id="tim-keuangan">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow"><i class="bi bi-people-fill"></i> Struktur Pengelola</span>
+                <h2 class="section-title">Profil Tim Keuangan BPS Kabupaten Nagan Raya</h2>
+                <p class="section-desc mx-auto">
+                    Didukung oleh pengelola keuangan profesional yang memastikan setiap tahapan pencairan dan
+                    pertanggungjawaban anggaran berjalan tepat waktu dan sesuai regulasi APBN.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                @foreach ($timKeuangan as $person)
+                    <div class="col-sm-6 col-md-5 col-lg-4">
+                        <div class="team-finance-card">
+                            <div class="team-avatar-ring">
+                                <div class="team-avatar-placeholder" aria-label="Foto belum tersedia">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            </div>
+                            <span class="team-role-badge">{{ $person['peran'] }}</span>
+                            <h5 class="fw-bold mb-1" style="font-size: 1.02rem; color: var(--text-main);">{{ $person['nama'] }}</h5>
+                            <div class="small fw-semibold mb-2" style="color: #0B3B2D;">{{ $person['jabatan'] }}</div>
+                            <p class="small text-muted mb-0" style="line-height: 1.6;">{{ $person['deskripsi'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CTA BAND
+    ========================================================== -->
+    <section class="landing-section pt-0">
+        <div class="container">
+            <div class="landing-cta" style="background: linear-gradient(135deg, #0B3B2D 0%, #072A20 100%);">
+                <h2>Siap Mengelola Anggaran Lebih Cepat & Tertib?</h2>
+                <p>
+                    Masuk menggunakan akun Admin Keuangan maupun Pegawai Tim Teknis untuk mengakses dashboard
+                    monitoring POK, pengajuan dana, serta verifikasi SPJ.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap position-relative">
+                    <a href="{{ route('login') }}" class="btn-lime">
+                        Masuk ke Sistem (Login) <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         LOKASI & KONTAK BPS NAGAN RAYA
+    ========================================================== -->
+    <section class="about-section" id="lokasi">
+        <div class="about-container">
+            <div class="about-map-column">
+                <div class="about-label" style="color: #0B3B2D;">
+                    <i class="bi bi-geo-alt-fill me-1"></i> LOKASI KANTOR
+                </div>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.441501442072!2d96.3198743739639!3d4.1332089463178745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303ecf003d3d4bb5%3A0xa2bcc4046d75f29a!2sBPS%20Nagan%20Raya!5e0!3m2!1sid!2sid!4v1794296062472!5m2!1sid!2sid"
+                        loading="lazy"
+                        allowfullscreen=""
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="about-text-column">
+                <span class="section-eyebrow"><i class="bi bi-building"></i> Satuan Kerja</span>
+                <h2 style="color: #0B3B2D;">BADAN PUSAT STATISTIK KABUPATEN NAGAN RAYA</h2>
+                <p class="mb-3">
+                    Jl. Paduka yang Mulia Presiden Soekarno - Suka Makmue,
+                    Gampong Alue Ie Mameh, Kecamatan Kuala,
+                    Kabupaten Nagan Raya, Provinsi Aceh. Kode Pos 23661.
+                </p>
+                <div class="d-flex flex-column gap-2 small text-muted">
+                    <div><i class="bi bi-globe me-2" style="color: #0B3B2D;"></i> naganrayakab.bps.go.id</div>
+                    <div><i class="bi bi-envelope me-2" style="color: #0B3B2D;"></i> bps1115@bps.go.id</div>
+                    <div><i class="bi bi-clock me-2" style="color: #0B3B2D;"></i> Senin – Jumat, 08.00 – 16.00 WIB</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- =========================================================
          FOOTER
     ========================================================== -->
+    <footer class="landing-footer">
+        <div class="footer-top">
+            <div class="footer-about">
+                <h3 style="color: #0B3B2D;">IMO — INTEGRATED MANAGEMENT ORGANIZATION</h3>
+                <p>
+                    Sistem informasi pengelolaan anggaran POK, pengajuan kegiatan, realisasi pencairan, dan
+                    pertanggungjawaban SPJ di lingkungan Badan Pusat Statistik Kabupaten Nagan Raya.
+                </p>
+            </div>
 
-
-<footer class="landing-footer">
-
-    <!-- BAGIAN ATAS -->
-    <div class="footer-top">
-
-        <!-- KIRI: TENTANG SISTEM -->
-        <div class="footer-about">
-            <h3>INTEGRATED MONEY ORGANIZATION</h3>
-            <p>
-                IMO BPS merupakan sistem informasi pengelolaan
-                keuangan yang dirancang untuk membantu proses
-                pemantauan, pengelolaan, dan transparansi anggaran
-                di lingkungan Badan Pusat Statistik.
-            </p>
-        </div>
-
-        <!-- KANAN: MEDIA SOSIAL -->
-        <div class="footer-social">
-            <h4>Ikuti Kami</h4>
-
-            <div class="social-list">
-
-                <!-- INSTAGRAM -->
-                <a href="https://www.instagram.com/bpskabnaganraya?xtok=N2JibzA4M3psbjFw"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="sosial-icon instagram"
-                   aria-label="Instagram">
-                    <i class="bi bi-instagram"></i>
-                </a>
-
-                <!-- FACEBOOK -->
-                <a href="https://www.facebook.com/USERNAME_FB/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="sosial-icon facebook"
-                   aria-label="Facebook">
-                    <i class="bi bi-facebook"></i>
-                </a>
-                <!-- WEBSITE BPS -->
-                <a href="https://naganrayakab.bps.go.id/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="sosial-icon website"
-                   aria-label="Website BPS Nagan Raya">
-                    <i class="bi bi-globe"></i>
-                </a>
-
+            <div class="footer-social">
+                <h4 style="color: #0B3B2D;">Ikuti Kami</h4>
+                <div class="social-list">
+                    <a href="https://www.instagram.com/bpskabnaganraya" target="_blank" rel="noopener noreferrer" class="sosial-icon instagram" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://naganrayakab.bps.go.id/" target="_blank" rel="noopener noreferrer" class="sosial-icon website" aria-label="Website BPS Nagan Raya">
+                        <i class="bi bi-globe"></i>
+                    </a>
+                </div>
             </div>
         </div>
 
-    </div>
+        <div class="footer-bottom">
+            <div class="footer-logo">
+                <img src="{{ asset('assets/images/logo-sm.png') }}" alt="Logo IMO BPS">
+                <span>IMO BPS Nagan Raya</span>
+            </div>
 
-    <!-- BAGIAN BAWAH -->
-    <div class="footer-bottom">
+            <span class="footer-copyright">
+                &copy; {{ date('Y') }} BPS Kabupaten Nagan Raya. All rights reserved.
+                <br>              
+                <a href="https://www.instagram.com/maganghub.bpsnaganraya" style="color: #0B3B2D;" target="_blank">Devloper By Pranata komputer Maganghub</a>
+            </span>
 
-        <!-- LOGO IMO DAN NAMA -->
-    
-        <div class="footer-logo">
-            <img src="{{ asset('assets/images/logo-sm.png') }}"
-                 alt="Logo IMO BPS">
-            <span>IMO BPS</span>
+            <div class="footer-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang-sistem">Tentang</a>
+                <a href="{{ route('login') }}">Login</a>
+            </div>
         </div>
-
-        <!-- COPYRIGHT -->
-        <span class="footer-copyright">
-            &copy; {{ date('Y') }} IMO BPS. All rights reserved.
-        </span>
-
-        <!-- MENU FOOTER -->
-        <div class="footer-links">
-            <a href="#">Privasi</a>
-            <a href="#">Ketentuan</a>
-            <a href="#">Bantuan</a>
-        </div>
-
-    </div>
-
-</footer>
-
+    </footer>
 
     <!-- Core Scripts -->
     <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script>
-        // Navbar: ubah background saat halaman di-scroll
         document.addEventListener('DOMContentLoaded', function () {
             const navbar = document.getElementById('landingNavbar');
             const toggleScrolled = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
             toggleScrolled();
             window.addEventListener('scroll', toggleScrolled);
 
-            // Tutup menu mobile setelah link anchor diklik
             document.querySelectorAll('#landingNav .nav-link').forEach(function (link) {
                 link.addEventListener('click', function () {
                     const collapse = bootstrap.Collapse.getInstance(document.getElementById('landingNav'));
                     if (collapse) collapse.hide();
                 });
             });
+
+            // Filter & Detail Tabel Publik Pengajuan Disetujui
+            const pubTbody = document.querySelector('#tablePublikVerifikasi tbody');
+            const pubFilterTim = document.getElementById('pubFilterTim');
+            const pubSearch = document.getElementById('pubSearchVerif');
+            const pubStatusBtns = document.querySelectorAll('.pub-status-btn');
+            const pubVisibleCount = document.getElementById('pubVisibleCount');
+            const pubEmptyState = document.getElementById('pubEmptyState');
+            let pubActiveStatus = '';
+
+            function applyPubFilter() {
+                if (!pubTbody) return;
+                const timVal = pubFilterTim.value;
+                const qVal = pubSearch.value.trim().toLowerCase();
+                let visible = 0;
+
+                pubTbody.querySelectorAll('tr').forEach(row => {
+                    const matchStatus = !pubActiveStatus || row.dataset.status === pubActiveStatus;
+                    const matchTim = !timVal || row.dataset.tim === timVal;
+                    const matchQ = !qVal || row.dataset.search.includes(qVal);
+                    const show = matchStatus && matchTim && matchQ;
+                    row.classList.toggle('d-none', !show);
+                    if (show) visible++;
+                });
+
+                pubVisibleCount.textContent = visible;
+                pubEmptyState.classList.toggle('d-none', visible > 0);
+            }
+
+            pubStatusBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    pubStatusBtns.forEach(b => {
+                        b.classList.remove('btn-custom-primary');
+                        b.classList.add('btn-custom-light');
+                    });
+                    this.classList.remove('btn-custom-light');
+                    this.classList.add('btn-custom-primary');
+                    pubActiveStatus = this.dataset.status;
+                    applyPubFilter();
+                });
+            });
+
+            if (pubFilterTim) pubFilterTim.addEventListener('change', applyPubFilter);
+            if (pubSearch) pubSearch.addEventListener('input', applyPubFilter);
+
+            if (pubTbody) {
+                pubTbody.addEventListener('click', function (e) {
+                    const btn = e.target.closest('.btn-pub-detail');
+                    if (!btn) return;
+                    const data = JSON.parse(btn.closest('tr').dataset.json);
+                    document.getElementById('pubModalKode').textContent = `${data.kode} • Diverifikasi oleh ${data.verifikator}`;
+                    document.getElementById('pubModalKegiatan').textContent = data.kegiatan;
+                    document.getElementById('pubModalTim').textContent = `${data.tim} (${data.pengaju})`;
+                    document.getElementById('pubModalNominal').textContent = 'Rp ' + Number(data.nominal).toLocaleString('id-ID');
+                    document.getElementById('pubModalTanggal').textContent = data.tgl_disetujui;
+                    document.getElementById('pubModalStatus').innerHTML = `<span class="badge-table ${data.badge}">${data.status}</span>`;
+                    document.getElementById('pubModalKeterangan').textContent = data.keterangan;
+
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPublikDetail')).show();
+                });
+            }
         });
     </script>
 </body>
 </html>
-

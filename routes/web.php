@@ -1,16 +1,20 @@
 <?php
 
+use App\Http\Controllers\ImoPrototypeController;
 use Illuminate\Support\Facades\Route;
 
-// Landing page (halaman depan sebelum masuk dashboard)
-Route::get('/', function () {
-    return view('landing');
-})->name('home');
+// 1. Landing Page Publik & Login (Dummy Frontend Prototype)
+Route::get('/', [ImoPrototypeController::class, 'landing'])->name('home');
+Route::get('/login', [ImoPrototypeController::class, 'login'])->name('login');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
+// 2 & 3. Sisi Admin Keuangan
+Route::get('/dashboard', [ImoPrototypeController::class, 'dashboard'])->name('dashboard');
+Route::get('/anggaran', [ImoPrototypeController::class, 'anggaran'])->name('anggaran.index');
+Route::get('/realisasi', [ImoPrototypeController::class, 'realisasi'])->name('realisasi.index');
+Route::get('/spj', [ImoPrototypeController::class, 'spj'])->name('spj.index');
 
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+// 4. Sisi Pegawai / Portal Tim Teknis
+Route::prefix('pegawai')->name('pegawai.')->group(function () {
+    Route::get('/dashboard', [ImoPrototypeController::class, 'pegawaiDashboard'])->name('dashboard');
+    Route::get('/ajukan', [ImoPrototypeController::class, 'pegawaiAjukan'])->name('ajukan');
+});
