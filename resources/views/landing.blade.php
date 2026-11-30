@@ -530,7 +530,7 @@
             <span class="footer-copyright">
                 &copy; {{ date('Y') }} BPS Kabupaten Nagan Raya. All rights reserved.
                 <br>              
-                <a href="https://www.instagram.com/maganghub.bpsnaganraya" style="color: #0B3B2D;" target="_blank">Devloper By Pranata komputer Maganghub</a>
+                <a href="https://www.instagram.com/maganghub.bpsnaganraya" style="color: #0B3B2D;" target="_blank">Developer By Pranata Komputer Maganghub</a>
             </span>
 
             <div class="footer-links">
