@@ -73,7 +73,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Staf Pengelola Keuangan (PPABP)',
                 'nip' => '198811242022031002',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => 'assets/images/profil/raiza.png',
+                'foto' => 'assets/images/profil/rayza.jpeg',
             ],
              [
                 'nama' => 'Reza Aulya, A.Md.Kom',
@@ -89,7 +89,7 @@ class ImoPrototypeController extends Controller
         $timDeveloper = [
             [
                 'urutan' => '01',
-                'nama' => 'Lorem Ipsum',
+                'nama' => 'Almuhayatsyah, S.Kom',
                 'peran' => 'Fullstack Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-code-slash',
@@ -99,17 +99,17 @@ class ImoPrototypeController extends Controller
             ],
             [
                 'urutan' => '02',
-                'nama' => 'Lorem Ipsum',
+                'nama' => 'Nadia Pramesti, S.Kom',
                 'peran' => 'Database Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-database-fill-gear',
                 'deskripsi' => 'Menyusun pemodelan basis data anggaran DIPA/POK, struktur relasi kode MAK, pemetaan tim kerja, serta integritas data realisasi.',
                 'keahlian' => ['MySQL', 'Database Design', 'Query Optimization'],
-                'foto' => null,
+                'foto' => 'assets/images/profil/nadia.jpeg',
             ],
             [
                 'urutan' => '03',
-                'nama' => 'Lorem Ipsum',
+                'nama' => 'Andini, S.Kom',
                 'peran' => 'Frontend Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-window-sidebar',
