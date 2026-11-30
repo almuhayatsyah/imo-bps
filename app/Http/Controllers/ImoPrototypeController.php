@@ -36,21 +36,54 @@ class ImoPrototypeController extends Controller
 
         $timKeuangan = [
             [
-                'nama' => 'Nadia',
-                'jabatan' => 'Lorem Ipsum Dolor Sit Amet',
-                'peran' => 'Lorem Ipsum',
-                'nip' => 'Lorem Ipsum',
+                'nama' => 'Dr. Nuri Rosmika, SST., M.Si',
+                'jabatan' => 'Kepala Kantor',
+                'peran' => 'Kuasa Pengguna Anggaran',
+                'nip' => '198306302006022001',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
                 'foto' => null,
             ],
             [
-                'nama' => 'Andini',
-                'jabatan' => 'Lorem Ipsum Consectetur Elit',
-                'peran' => 'Lorem Ipsum',
-                'nip' => 'Lorem Ipsum',
+                'nama' => 'Ghifari Azka Wali, S.Tr.Stat',
+                'jabatan' => 'Statistisi Ahli Pertama',
+                'peran' => 'Pejabat Pembuat Komitmen',
+                'nip' => '199803222019121003',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
                 'foto' => null,
             ],
+             [
+                'nama' => 'Fitra Rustam, S.E',
+                'jabatan' => 'Kasubbag Umum',
+                'peran' => 'Pejabat Penandatanganan Surat Perintah Membayar',
+                'nip' => '198805182008011001',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'foto' => null,
+            ],
+             [
+                'nama' => 'Mia Maysura Syahmara, A,Md ',
+                'jabatan' => 'Statistisi Terampil',
+                'peran' => 'Bendahara Pengeluaran',
+                'nip' => '199605312022032010',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'foto' => null,
+            ],
+             [
+                'nama' => 'Syahputra Raiza, A.Md',
+                'jabatan' => 'Statistisi Terampil',
+                'peran' => 'Staf Pengelola Keuangan (PPABP)',
+                'nip' => '198811242022031002',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'foto' => null,
+            ],
+             [
+                'nama' => 'Reza Aulya, A.Md.Kom',
+                'jabatan' => 'Pranata Komputer Terampil',
+                'peran' => 'Staf Pengelola Keuangan',
+                'nip' => '199712242024211004',
+                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'foto' => null,
+            ],
+            
         ];
 
         $daftarTerverifikasi = [
