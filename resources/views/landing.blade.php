@@ -68,6 +68,15 @@
             padding: 4px;
             background: linear-gradient(135deg, #0B3B2D, #B4F105);
             margin: 0 auto 1rem;
+            position: relative;
+        }
+        .team-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            display: block;
         }
         .team-avatar-placeholder {
             width: 100%;
@@ -80,6 +89,73 @@
             align-items: center;
             justify-content: center;
             font-size: 2rem;
+        }
+        .dev-card {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 2rem 1.65rem;
+            height: 100%;
+            border: 1.5px solid rgba(11, 59, 45, 0.1);
+            box-shadow: 0 12px 32px rgba(11, 19, 15, 0.05);
+            transition: all 0.28s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .dev-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #0B3B2D 0%, #B4F105 100%);
+        }
+        .dev-card:hover {
+            transform: translateY(-6px);
+            border-color: #0B3B2D;
+            box-shadow: 0 22px 48px rgba(11, 59, 45, 0.12);
+        }
+        .dev-role-icon-badge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #0B3B2D;
+            color: #B4F105;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+        }
+        .dev-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.32rem 0.9rem;
+            border-radius: 50rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background-color: #0B3B2D;
+            color: #B4F105;
+            margin: 0 auto 0.85rem;
+        }
+        .dev-skill-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0B3B2D;
+            background-color: rgba(11, 59, 45, 0.07);
+            border: 1px solid rgba(11, 59, 45, 0.12);
+            padding: 0.22rem 0.65rem;
+            border-radius: 50rem;
         }
         .team-role-badge {
             display: inline-block;
@@ -120,6 +196,7 @@
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#daftar-disetujui">Pengajuan Disetujui</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#tentang-sistem">Tentang Sistem</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#tim-keuangan">Tim Keuangan</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#tim-developer">Tim Developer</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#lokasi">Lokasi</a></li>
                 </ul>
                 <div class="d-flex gap-2 mt-3 mt-lg-0">
@@ -424,14 +501,70 @@
                     <div class="col-sm-6 col-md-5 col-lg-4">
                         <div class="team-finance-card">
                             <div class="team-avatar-ring">
-                                <div class="team-avatar-placeholder" aria-label="Foto belum tersedia">
-                                    <i class="bi bi-person"></i>
-                                </div>
+                                @if (!empty($person['foto']))
+                                    <img src="{{ asset($person['foto']) }}" alt="{{ $person['nama'] }}">
+                                @else
+                                    <div class="team-avatar-placeholder" aria-label="Foto belum tersedia">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                @endif
                             </div>
                             <span class="team-role-badge">{{ $person['peran'] }}</span>
                             <h5 class="fw-bold mb-1" style="font-size: 1.02rem; color: var(--text-main);">{{ $person['nama'] }}</h5>
                             <div class="small fw-semibold mb-2" style="color: #0B3B2D;">{{ $person['jabatan'] }}</div>
                             <p class="small text-muted mb-0" style="line-height: 1.6;">{{ $person['deskripsi'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PROFIL TIM DEVELOPER MAGANG HUB (3 CARD)
+    ========================================================== -->
+    <section class="landing-section bg-white" id="tim-developer">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow"><i class="bi bi-code-square"></i> Tim Pengembang Sistem</span>
+                <h2 class="section-title">Profil Tim Developer MagangHub</h2>
+                <p class="section-desc mx-auto">
+                    Dikembangkan oleh Tim Pranata Komputer MagangHub BPS Kabupaten Nagan Raya untuk menghadirkan
+                    transformasi digital tata kelola anggaran yang modern, cepat, dan terintegrasi.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                @foreach ($timDeveloper as $dev)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="dev-card">
+                            <div class="team-avatar-ring">
+                                @if (!empty($dev['foto']))
+                                    <img src="{{ asset($dev['foto']) }}" alt="{{ $dev['nama'] }}">
+                                @else
+                                    <div class="team-avatar-placeholder" aria-label="Foto belum tersedia">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                @endif
+                                <span class="dev-role-icon-badge" title="{{ $dev['peran'] }}">
+                                    <i class="bi {{ $dev['icon'] }}"></i>
+                                </span>
+                            </div>
+
+                            <span class="dev-role-pill">
+                                <span>{{ $dev['urutan'] }}</span> &bull; <span>{{ $dev['peran'] }}</span>
+                            </span>
+
+                            <h5 class="fw-bold mb-1" style="font-size: 1.08rem; color: var(--text-main);">{{ $dev['nama'] }}</h5>
+                            <div class="small fw-semibold mb-3" style="color: #0B3B2D;">{{ $dev['divisi'] }}</div>
+
+                            <p class="small text-muted mb-4" style="line-height: 1.65;">{{ $dev['deskripsi'] }}</p>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-2 mt-auto">
+                                @foreach ($dev['keahlian'] as $skill)
+                                    <span class="dev-skill-tag">{{ $skill }}</span>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 @endforeach

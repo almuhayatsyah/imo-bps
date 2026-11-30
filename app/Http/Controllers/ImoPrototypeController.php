@@ -41,7 +41,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Kuasa Pengguna Anggaran',
                 'nip' => '198306302006022001',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/nuri.png',
             ],
             [
                 'nama' => 'Ghifari Azka Wali, S.Tr.Stat',
@@ -49,7 +49,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Pejabat Pembuat Komitmen',
                 'nip' => '199803222019121003',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/ghifari.png',
             ],
              [
                 'nama' => 'Fitra Rustam, S.E',
@@ -57,7 +57,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Pejabat Penandatanganan Surat Perintah Membayar',
                 'nip' => '198805182008011001',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/fitra.png',
             ],
              [
                 'nama' => 'Mia Maysura Syahmara, A,Md ',
@@ -65,7 +65,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Bendahara Pengeluaran',
                 'nip' => '199605312022032010',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/miya.png',
             ],
              [
                 'nama' => 'Syahputra Raiza, A.Md',
@@ -73,7 +73,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Staf Pengelola Keuangan (PPABP)',
                 'nip' => '198811242022031002',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/raiza.png',
             ],
              [
                 'nama' => 'Reza Aulya, A.Md.Kom',
@@ -81,9 +81,42 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Staf Pengelola Keuangan',
                 'nip' => '199712242024211004',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => null,
+                'foto' => 'assets/images/profil/reza.png',
             ],
             
+        ];
+
+        $timDeveloper = [
+            [
+                'urutan' => '01',
+                'nama' => 'Lorem Ipsum',
+                'peran' => 'Fullstack Developer',
+                'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
+                'icon' => 'bi-code-slash',
+                'deskripsi' => 'Merancang arsitektur aplikasi end-to-end, mengintegrasikan alur bisnis pengelolaan POK, verifikasi pencairan, hingga pelaporan SPJ.',
+                'keahlian' => ['Laravel 12', 'PHP', 'System Architecture'],
+                'foto' => null,
+            ],
+            [
+                'urutan' => '02',
+                'nama' => 'Lorem Ipsum',
+                'peran' => 'Database Developer',
+                'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
+                'icon' => 'bi-database-fill-gear',
+                'deskripsi' => 'Menyusun pemodelan basis data anggaran DIPA/POK, struktur relasi kode MAK, pemetaan tim kerja, serta integritas data realisasi.',
+                'keahlian' => ['MySQL', 'Database Design', 'Query Optimization'],
+                'foto' => null,
+            ],
+            [
+                'urutan' => '03',
+                'nama' => 'Lorem Ipsum',
+                'peran' => 'Frontend Developer',
+                'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
+                'icon' => 'bi-window-sidebar',
+                'deskripsi' => 'Mengembangkan antarmuka pengguna yang modern, responsif, dan intuitif — termasuk keranjang pengajuan dana dan pelacak status interaktif.',
+                'keahlian' => ['Bootstrap 5', 'Blade UI', 'JavaScript'],
+                'foto' => null,
+            ],
         ];
 
         $daftarTerverifikasi = [
@@ -169,7 +202,7 @@ class ImoPrototypeController extends Controller
 
         $timFilterPublik = collect($daftarTerverifikasi)->pluck('tim')->unique()->values()->all();
 
-        return view('landing', compact('keunggulan', 'timKeuangan', 'daftarTerverifikasi', 'timFilterPublik'));
+        return view('landing', compact('keunggulan', 'timKeuangan', 'timDeveloper', 'daftarTerverifikasi', 'timFilterPublik'));
     }
 
     /**
