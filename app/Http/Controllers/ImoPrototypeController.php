@@ -48,7 +48,7 @@ class ImoPrototypeController extends Controller
                 'jabatan' => 'Statistisi Ahli Pertama',
                 'peran' => 'Pejabat Pembuat Komitmen',
                 'nip' => '199803222019121003',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'deskripsi' => 'bertanggung jawab dalam mengelola dan mengendalikan pelaksanaan anggaran kegiatan statistik.',
                 'foto' => 'assets/images/profil/ghifari.png',
             ],
              [
@@ -56,7 +56,7 @@ class ImoPrototypeController extends Controller
                 'jabatan' => 'Kasubbag Umum',
                 'peran' => 'Pejabat Penandatanganan Surat Perintah Membayar',
                 'nip' => '198805182008011001',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'deskripsi' => 'Bertanggung jawab memeriksa dokumen permintaan pembayaran dari PPK sebelum menerbitkan dan menandatangani SPM.',
                 'foto' => 'assets/images/profil/fitra.png',
             ],
              [
@@ -95,7 +95,7 @@ class ImoPrototypeController extends Controller
                 'icon' => 'bi-code-slash',
                 'deskripsi' => 'Merancang arsitektur aplikasi end-to-end, mengintegrasikan alur bisnis pengelolaan POK, verifikasi pencairan, hingga pelaporan SPJ.',
                 'keahlian' => ['Laravel 12', 'PHP', 'System Architecture'],
-                'foto' => null,
+                'foto' => 'assets/images/profil/ayat.jpeg',
             ],
             [
                 'urutan' => '02',
@@ -105,7 +105,7 @@ class ImoPrototypeController extends Controller
                 'icon' => 'bi-database-fill-gear',
                 'deskripsi' => 'Menyusun pemodelan basis data anggaran DIPA/POK, struktur relasi kode MAK, pemetaan tim kerja, serta integritas data realisasi.',
                 'keahlian' => ['MySQL', 'Database Design', 'Query Optimization'],
-                'foto' => 'assets/images/profil/nadia.jpeg',
+                'foto' => 'assets/images/profil/neneng.jpeg',
             ],
             [
                 'urutan' => '03',
@@ -115,7 +115,7 @@ class ImoPrototypeController extends Controller
                 'icon' => 'bi-window-sidebar',
                 'deskripsi' => 'Mengembangkan antarmuka pengguna yang modern, responsif, dan intuitif — termasuk keranjang pengajuan dana dan pelacak status interaktif.',
                 'keahlian' => ['Bootstrap 5', 'Blade UI', 'JavaScript'],
-                'foto' => null,
+                'foto' => 'assets/images/profil/dini.jpeg',
             ],
         ];
 
