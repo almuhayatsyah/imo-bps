@@ -157,6 +157,16 @@
             padding: 0.22rem 0.65rem;
             border-radius: 50rem;
         }
+        /* Card khusus Project Manager (posisi atas) */
+        .dev-card-pm {
+            border: 2px solid #0B3B2D;
+            background: linear-gradient(180deg, #f8fcf9 0%, #ffffff 45%);
+            box-shadow: 0 18px 42px rgba(11, 59, 45, 0.1);
+        }
+        .dev-card-pm::before {
+            height: 6px;
+            background: linear-gradient(90deg, #0B3B2D 0%, #B4F105 50%, #0B3B2D 100%);
+        }
         .team-role-badge {
             display: inline-block;
             padding: 0.25rem 0.75rem;
@@ -172,6 +182,49 @@
         .feature-icon {
             background-color: #0B3B2D !important;
         }
+        .queue-tabs { display:flex; gap:.5rem; flex-wrap:wrap; }
+        .queue-tab {
+            border:1.5px solid rgba(11,59,45,.15); background:#fff; color:#0B3B2D;
+            font-weight:700; font-size:.85rem; padding:.55rem 1.1rem; border-radius:50rem;
+            display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; transition:all .2s ease;
+        }
+        .queue-tab:hover { border-color:#0B3B2D; }
+        .queue-tab.active { background:#0B3B2D; color:#fff; border-color:#0B3B2D; }
+        .queue-tab .qt-count {
+            min-width:24px; height:24px; padding:0 .45rem; border-radius:50rem; font-size:.75rem; font-weight:800;
+            display:inline-flex; align-items:center; justify-content:center;
+            background:rgba(11,59,45,.1); color:#0B3B2D;
+        }
+        .queue-tab.active .qt-count { background:#B4F105; color:#0B3B2D; }
+        .queue-tab.tab-pending .qt-count { background:#ffedd5; color:#c2410c; }
+        .queue-tab.tab-pending.active { background:#c2410c; border-color:#c2410c; }
+        .queue-tab.tab-pending.active .qt-count { background:#fff; color:#c2410c; }
+
+        .queue-number {
+            width:46px; height:46px; border-radius:14px; background:#0B3B2D; color:#B4F105;
+            font-weight:800; font-size:1rem; display:inline-flex; align-items:center; justify-content:center;
+            letter-spacing:-.02em;
+        }
+        .queue-number.is-first { background:#B4F105; color:#0B3B2D; box-shadow:0 0 0 4px rgba(180,241,5,.28); }
+        .queue-number.is-muted { background:#f1f5f9; color:#94a3b8; }
+        .queue-rev-tag {
+            display:inline-block; font-size:.68rem; font-weight:800; padding:.12rem .45rem; border-radius:6px;
+            background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; margin-left:.35rem; vertical-align:middle;
+        }
+        .mini-steps { display:flex; align-items:center; gap:.3rem; }
+        .mini-step { width:26px; height:26px; border-radius:50%; background:#f1f5f9; border:2px solid #cbd5e1;
+            color:#94a3b8; font-size:.68rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; }
+        .mini-step.done { background:#0B3B2D; border-color:#0B3B2D; color:#B4F105; }
+        .mini-step.current { background:#B4F105; border-color:#0B3B2D; color:#0B3B2D; box-shadow:0 0 0 3px rgba(180,241,5,.3); }
+        .mini-step.stuck { background:#fff7ed; border-color:#ea580c; color:#ea580c; }
+        .mini-step-line { width:12px; height:2px; background:#cbd5e1; }
+        .mini-step-line.done { background:#0B3B2D; }
+        .queue-legend { display:flex; gap:1rem; flex-wrap:wrap; font-size:.78rem; color:#64748b; font-weight:600; }
+        .queue-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+        .action-owner-badge { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .75rem; border-radius:50rem;
+            font-size:.75rem; font-weight:800; }
+        .action-owner-badge.owner-tim { background:#fee2e2; color:#b91c1c; }
+        .action-owner-badge.owner-admin { background:#e0f2fe; color:#0369a1; }
     </style>
 </head>
 <body class="landing-body">
@@ -193,7 +246,7 @@
             <div class="collapse navbar-collapse" id="landingNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#beranda">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#daftar-disetujui">Pengajuan Disetujui</a></li>
+                    <li class="nav-item"><a class="nav-link landing-nav-link" href="#daftar-disetujui">Antrian Pengajuan</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#tentang-sistem">Tentang Sistem</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#tim-keuangan">Tim Keuangan</a></li>
                     <li class="nav-item"><a class="nav-link landing-nav-link" href="#tim-developer">Tim Developer</a></li>
@@ -234,7 +287,7 @@
                             Masuk ke Sistem (Login) <i class="bi bi-arrow-right"></i>
                         </a>
                         <a href="#daftar-disetujui" class="btn-ghost-light">
-                            <i class="bi bi-patch-check"></i> Cek Pengajuan Disetujui
+                            <i class="bi bi-list-ol"></i> Cek Antrian Pengajuan
                         </a>
                     </div>
 
@@ -273,125 +326,279 @@
     </section>
 
     <!-- =========================================================
-         TABEL PUBLIK: PENGAJUAN TERVERIFIKASI & DISETUJUI
-         Pegawai dapat memantau status persetujuan tanpa perlu login
+         PAPAN ANTRIAN PENGAJUAN DANA (PUBLIK - TANPA LOGIN)
+         Tab: Antrian Aktif | Pending (Perlu Aksi) | Sudah Cair
     ========================================================== -->
     <section class="landing-section" id="daftar-disetujui" style="padding: 4.5rem 0;">
         <div class="container">
             <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
                 <div>
                     <span class="section-eyebrow">
-                        <i class="bi bi-patch-check-fill"></i> Papan Transparansi Publik
+                        <i class="bi bi-list-ol"></i> Antrian Pengajuan Dana
                     </span>
-                    <h2 class="section-title mb-2">Daftar Pengajuan Terverifikasi &amp; Disetujui</h2>
+                    <h2 class="section-title mb-2">Pantau Antrian Pengajuan Tim Anda</h2>
                     <p class="section-desc mb-0">
-                        Pegawai dan tim kerja dapat langsung memantau daftar pengajuan anggaran yang telah diverifikasi dan disetujui
-                        oleh Tim Keuangan <strong>tanpa harus login terlebih dahulu</strong>.
+                        Setiap pengajuan mendapat <strong>nomor antrian</strong> berdasarkan waktu masuk. Berkas yang perlu perbaikan
+                        <strong>keluar sementara</strong> dari antrian agar tidak menghambat tim lain &mdash; semua bisa dipantau
+                        <strong>tanpa login</strong>.
                     </p>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: rgba(11,59,45,0.1); color: #0B3B2D;">
-                        <i class="bi bi-check-circle-fill me-1 text-success"></i> {{ count($daftarTerverifikasi) }} Pengajuan Disetujui
-                    </span>
-                    <a href="{{ route('login') }}" class="btn-custom btn-custom-primary btn-custom-sm">
-                        <i class="bi bi-box-arrow-in-right"></i> Login untuk Ajukan / Upload SPJ
-                    </a>
+                <a href="{{ route('login') }}" class="btn-custom btn-custom-primary btn-custom-sm align-self-lg-end">
+                    <i class="bi bi-box-arrow-in-right"></i> Login untuk Ajukan / Upload SPJ
+                </a>
+            </div>
+
+            <!-- Ringkasan Cepat -->
+            @php $sedangDiproses = collect($antrianAktif)->first(); @endphp
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card card-stat mb-0 p-3">
+                        <div class="stat-label mb-1">Sedang Dilayani</div>
+                        <div class="fw-bold fs-5" style="color:#0B3B2D;">
+                            {{ $sedangDiproses ? '#' . str_pad($sedangDiproses['no'], 2, '0', STR_PAD_LEFT) : '-' }}
+                        </div>
+                        <div class="small text-muted text-truncate">{{ $sedangDiproses['tim'] ?? 'Tidak ada antrian' }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card card-stat mb-0 p-3">
+                        <div class="stat-label mb-1">Antrian Aktif</div>
+                        <div class="fw-bold fs-5" style="color:#0B3B2D;">{{ count($antrianAktif) }} Berkas</div>
+                        <div class="small text-muted">Menunggu giliran verifikasi</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card card-stat mb-0 p-3">
+                        <div class="stat-label mb-1">Pending (Perlu Aksi)</div>
+                        <div class="fw-bold fs-5" style="color:#c2410c;">{{ count($antrianPending) }} Berkas</div>
+                        <div class="small text-muted">Keluar dari antrian sementara</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card card-stat mb-0 p-3">
+                        <div class="stat-label mb-1">Sudah Cair Bulan Ini</div>
+                        <div class="fw-bold fs-5 text-success">{{ count($antrianSelesai) }} Berkas</div>
+                        <div class="small text-muted">Dana telah ditransfer</div>
+                    </div>
                 </div>
             </div>
 
             <div class="table-card-custom">
-                <!-- Filter Toolbar Publik -->
+                <!-- Tab + Filter -->
                 <div class="table-header-control">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <button type="button" class="btn-custom btn-custom-primary btn-custom-sm pub-status-btn" data-status="">Semua</button>
-                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Disetujui — Siap Cair">Disetujui (Siap Cair)</button>
-                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Dana Dicairkan">Dana Dicairkan</button>
-                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm pub-status-btn" data-status="Selesai">Selesai (SPJ)</button>
+                    <div class="queue-tabs" role="tablist">
+                        <button type="button" class="queue-tab active" data-tab="aktif">
+                            <i class="bi bi-hourglass-split"></i> Antrian Aktif <span class="qt-count">{{ count($antrianAktif) }}</span>
+                        </button>
+                        <button type="button" class="queue-tab tab-pending" data-tab="pending">
+                            <i class="bi bi-exclamation-circle"></i> Pending / Perlu Aksi <span class="qt-count">{{ count($antrianPending) }}</span>
+                        </button>
+                        <button type="button" class="queue-tab" data-tab="selesai">
+                            <i class="bi bi-check-circle"></i> Sudah Cair <span class="qt-count">{{ count($antrianSelesai) }}</span>
+                        </button>
                     </div>
 
                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <select id="pubFilterTim" class="form-select-custom form-control-custom-sm" style="width: auto; min-width: 190px;">
+                        <select id="pubFilterTim" class="form-select-custom form-control-custom-sm" style="width:auto;min-width:190px;">
                             <option value="">Semua Tim Kerja</option>
                             @foreach ($timFilterPublik as $t)
                                 <option value="{{ $t }}">{{ $t }}</option>
                             @endforeach
                         </select>
-                        <div class="table-search-box" style="min-width: 220px;">
+                        <div class="table-search-box" style="min-width:220px;">
                             <i class="bi bi-search table-search-icon"></i>
-                            <input type="text" id="pubSearchVerif" class="table-search-input" placeholder="Cari kegiatan, kode, atau tim...">
+                            <input type="text" id="pubSearchVerif" class="table-search-input" placeholder="Cari kode, tim, atau kegiatan...">
                         </div>
                     </div>
                 </div>
 
-                <!-- Tabel Pengajuan Disetujui -->
-                <div class="table-responsive">
-                    <table class="table-custom" id="tablePublikVerifikasi">
-                        <thead>
-                            <tr>
-                                <th>Kode &amp; Tanggal</th>
-                                <th>Tim Kerja &amp; PIC</th>
-                                <th>Nama Kegiatan</th>
-                                <th>Nominal Disetujui</th>
-                                <th>Verifikator</th>
-                                <th>Status Verifikasi</th>
-                                <th class="text-end">Detail</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($daftarTerverifikasi as $item)
-                                <tr data-tim="{{ $item['tim'] }}"
-                                    data-status="{{ $item['status'] }}"
-                                    data-search="{{ strtolower($item['kode'] . ' ' . $item['tim'] . ' ' . $item['pengaju'] . ' ' . $item['kegiatan'] . ' ' . $item['status']) }}"
-                                    data-json='@json($item)'>
-                                    <td>
-                                        <div class="table-order-id">{{ $item['kode'] }}</div>
-                                        <div class="text-muted" style="font-size: 0.75rem;">
-                                            <i class="bi bi-calendar-check me-1"></i>{{ $item['tgl_disetujui'] }}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="table-user-cell">
-                                            <div class="table-user-avatar d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
-                                                <i class="bi bi-person fs-5"></i>
-                                            </div>
-                                            <div>
-                                                <div class="table-user-name">{{ $item['tim'] }}</div>
-                                                <div class="table-user-sub">{{ $item['pengaju'] }}</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td style="white-space: normal; min-width: 240px;">
-                                        <div class="fw-bold small text-dark">{{ $item['kegiatan'] }}</div>
-                                    </td>
-                                    <td class="table-amount">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</td>
-                                    <td>
-                                        <span class="badge-pic mapped">
-                                            <i class="bi bi-shield-check"></i> {{ $item['verifikator'] }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span class="badge-table {{ $item['badge'] }}">{{ $item['status'] }}</span>
-                                    </td>
-                                    <td class="text-end">
-                                        <button type="button" class="btn-custom btn-custom-light btn-custom-sm btn-pub-detail">
-                                            <i class="bi bi-eye"></i> Lihat Status
-                                        </button>
-                                    </td>
+                <!-- ================= TAB 1: ANTRIAN AKTIF ================= -->
+                <div class="queue-pane" data-pane="aktif">
+                    <div class="px-3 pt-3 pb-1 queue-legend">
+                        <span><span class="mini-step done" style="width:18px;height:18px;"></span> Tahap selesai</span>
+                        <span><span class="mini-step current" style="width:18px;height:18px;"></span> Sedang diproses</span>
+                        <span><span class="queue-rev-tag" style="margin:0;">-R1</span> Berkas hasil perbaikan (lanjut dari tahap terakhir)</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>No. Antrian</th>
+                                    <th>Tim &amp; Kegiatan</th>
+                                    <th>Nominal</th>
+                                    <th>Posisi Tahap</th>
+                                    <th>Status Saat Ini</th>
+                                    <th class="text-end">Detail</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @foreach ($antrianAktif as $q)
+                                    <tr data-tim="{{ $q['tim'] }}"
+                                        data-search="{{ strtolower($q['kode'] . ' ' . $q['tim'] . ' ' . $q['kegiatan'] . ' ' . $q['tahap_label']) }}"
+                                        data-json="{{ json_encode($q + ['jenis' => 'aktif']) }}">
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="queue-number {{ $loop->first ? 'is-first' : '' }}">{{ str_pad($q['no'], 2, '0', STR_PAD_LEFT) }}</span>
+                                                @if ($q['revisi'] > 0)
+                                                    <span class="queue-rev-tag">-R{{ $q['revisi'] }}</span>
+                                                @endif
+                                            </div>
+                                        </td>
+                                        <td style="white-space:normal;min-width:260px;">
+                                            <div class="fw-bold small text-dark">{{ $q['kegiatan'] }}</div>
+                                            <div class="text-muted" style="font-size:.75rem;">
+                                                <span class="mak-code" style="font-size:.7rem;">{{ $q['kode'] }}</span> &bull; {{ $q['tim'] }}
+                                            </div>
+                                        </td>
+                                        <td class="table-amount">Rp {{ number_format($q['nominal'], 0, ',', '.') }}</td>
+                                        <td>
+                                            <div class="mini-steps" title="{{ $q['tahap_label'] }}">
+                                                @for ($s = 1; $s <= 4; $s++)
+                                                    <span class="mini-step {{ $s < $q['tahap'] ? 'done' : ($s === $q['tahap'] ? 'current' : '') }}">{{ $s }}</span>
+                                                    @if ($s < 4)<span class="mini-step-line {{ $s < $q['tahap'] ? 'done' : '' }}"></span>@endif
+                                                @endfor
+                                            </div>
+                                            <div class="small fw-semibold mt-1" style="color:#0B3B2D;">{{ $q['tahap_label'] }}</div>
+                                        </td>
+                                        <td>
+                                            @if ($loop->first)
+                                                <span class="badge-table success">Sedang Dilayani</span>
+                                            @else
+                                                <span class="badge-table pending">Menunggu Giliran</span>
+                                            @endif
+                                            <div class="text-muted mt-1" style="font-size:.72rem;"><i class="bi bi-clock me-1"></i>Masuk {{ $q['tgl_masuk'] }}</div>
+                                        </td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn-custom btn-custom-light btn-custom-sm btn-pub-detail">
+                                                <i class="bi bi-eye"></i> Lihat
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 2: PENDING / PERLU AKSI ================= -->
+                <div class="queue-pane d-none" data-pane="pending">
+                    <div class="px-3 pt-3 pb-1">
+                        <div class="alert-custom alert-custom-warning mb-0">
+                            <i class="bi bi-info-circle-fill alert-custom-icon"></i>
+                            <div class="alert-custom-content small">
+                                Berkas di sini <strong>sudah keluar dari antrian</strong> sementara. Setelah diperbaiki dan dikonfirmasi admin,
+                                berkas <strong>kembali ke tahap terakhirnya</strong> dengan tanda <span class="queue-rev-tag" style="margin:0;">-R</span>
+                                tanpa antri dari belakang.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Asal Antrian</th>
+                                    <th>Tim &amp; Kegiatan</th>
+                                    <th>Tertahan di Tahap</th>
+                                    <th>Alasan / Catatan</th>
+                                    <th>Menunggu Aksi Dari</th>
+                                    <th class="text-end">Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($antrianPending as $p)
+                                    <tr data-tim="{{ $p['tim'] }}"
+                                        data-search="{{ strtolower($p['kode'] . ' ' . $p['tim'] . ' ' . $p['kegiatan'] . ' ' . $p['alasan']) }}"
+                                        data-json="{{ json_encode($p + ['jenis' => 'pending']) }}">
+                                        <td>
+                                            <span class="queue-number is-muted">{{ str_pad($p['no_asal'], 2, '0', STR_PAD_LEFT) }}</span>
+                                        </td>
+                                        <td style="white-space:normal;min-width:240px;">
+                                            <div class="fw-bold small text-dark">{{ $p['kegiatan'] }}</div>
+                                            <div class="text-muted" style="font-size:.75rem;">
+                                                <span class="mak-code" style="font-size:.7rem;">{{ $p['kode'] }}</span> &bull; {{ $p['tim'] }}
+                                            </div>
+                                            <div class="table-amount small mt-1">Rp {{ number_format($p['nominal'], 0, ',', '.') }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="mini-steps">
+                                                @for ($s = 1; $s <= 4; $s++)
+                                                    <span class="mini-step {{ $s < $p['tahap'] ? 'done' : ($s === $p['tahap'] ? 'stuck' : '') }}">{{ $s }}</span>
+                                                    @if ($s < 4)<span class="mini-step-line {{ $s < $p['tahap'] ? 'done' : '' }}"></span>@endif
+                                                @endfor
+                                            </div>
+                                            <div class="small fw-semibold mt-1 text-danger">{{ $p['tahap_label'] }}</div>
+                                        </td>
+                                        <td style="white-space:normal;min-width:220px;">
+                                            <div class="small text-dark">{{ $p['alasan'] }}</div>
+                                            <div class="text-muted" style="font-size:.72rem;">Ditahan: {{ $p['tgl_ditahan'] }}</div>
+                                        </td>
+                                        <td>
+                                            @if ($p['pemilik_aksi'] === 'tim')
+                                                <span class="action-owner-badge owner-tim"><i class="bi bi-person-gear"></i> Menunggu Perbaikan Tim</span>
+                                            @else
+                                                <span class="action-owner-badge owner-admin"><i class="bi bi-shield-check"></i> Menunggu Konfirmasi Admin</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn-custom btn-custom-light btn-custom-sm btn-pub-detail">
+                                                <i class="bi bi-eye"></i> Lihat
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 3: SUDAH CAIR ================= -->
+                <div class="queue-pane d-none" data-pane="selesai">
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Tim &amp; Kegiatan</th>
+                                    <th>Nominal Cair</th>
+                                    <th>Tanggal Cair</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($antrianSelesai as $d)
+                                    <tr data-tim="{{ $d['tim'] }}"
+                                        data-search="{{ strtolower($d['kode'] . ' ' . $d['tim'] . ' ' . $d['kegiatan'] . ' ' . $d['status']) }}"
+                                        data-json="{{ json_encode($d + ['jenis' => 'selesai']) }}">
+                                        <td><span class="table-order-id">{{ $d['kode'] }}</span></td>
+                                        <td style="white-space:normal;min-width:260px;">
+                                            <div class="fw-bold small text-dark">{{ $d['kegiatan'] }}</div>
+                                            <div class="text-muted" style="font-size:.75rem;">{{ $d['tim'] }}</div>
+                                        </td>
+                                        <td class="table-amount">Rp {{ number_format($d['nominal'], 0, ',', '.') }}</td>
+                                        <td>{{ $d['tgl_cair'] }}</td>
+                                        <td><span class="badge-table success">{{ $d['status'] }}</span></td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn-custom btn-custom-light btn-custom-sm btn-pub-detail">
+                                                <i class="bi bi-eye"></i> Lihat
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div id="pubEmptyState" class="text-center py-5 d-none">
                     <i class="bi bi-search empty-state-icon d-block mb-2"></i>
                     <h6 class="fw-bold">Data tidak ditemukan</h6>
-                    <p class="small text-muted mb-0">Coba ubah filter tim kerja, status, atau kata kunci pencarian.</p>
+                    <p class="small text-muted mb-0">Coba ubah filter tim kerja atau kata kunci pencarian.</p>
                 </div>
 
                 <div class="table-footer-control">
                     <span class="table-pagination-info">
-                        Menampilkan <strong id="pubVisibleCount">{{ count($daftarTerverifikasi) }}</strong> dari {{ count($daftarTerverifikasi) }} pengajuan terverifikasi
+                        Menampilkan <strong id="pubVisibleCount">{{ count($antrianAktif) }}</strong> berkas pada tab ini
                     </span>
                     <span class="small text-muted">
                         <i class="bi bi-lock me-1"></i> Kode MAK &amp; dokumen internal hanya dapat diakses setelah login
@@ -401,16 +608,14 @@
         </div>
     </section>
 
-    <!-- Modal Detail Status Pengajuan Publik -->
+    <!-- Modal Detail Antrian Publik -->
     <div class="modal fade" id="modalPublikDetail" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modal-imo">
                 <div class="modal-header modal-header-dark">
                     <div>
-                        <h5 class="modal-title fw-bold">
-                            <i class="bi bi-patch-check-fill me-2 text-lime"></i>Detail Verifikasi Pengajuan
-                        </h5>
-                        <div class="small" style="color: #b7d3c6;" id="pubModalKode">-</div>
+                        <h5 class="modal-title fw-bold" id="pubModalTitle">Detail Pengajuan</h5>
+                        <div class="small" style="color:#b7d3c6;" id="pubModalKode">-</div>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -421,23 +626,19 @@
                     </div>
                     <div class="row g-3 mb-3 p-3 rounded-3" style="background:#f8faf9;border:1px solid var(--border-light);">
                         <div class="col-6">
-                            <div class="small text-muted">Tim Kerja / PIC</div>
+                            <div class="small text-muted">Tim Kerja</div>
                             <div class="fw-bold small text-dark" id="pubModalTim">-</div>
                         </div>
                         <div class="col-6">
-                            <div class="small text-muted">Nominal Disetujui</div>
+                            <div class="small text-muted">Nominal</div>
                             <div class="fw-bold small" style="color:#0B3B2D;" id="pubModalNominal">-</div>
                         </div>
-                        <div class="col-6">
-                            <div class="small text-muted">Tanggal Disetujui</div>
-                            <div class="fw-semibold small text-dark" id="pubModalTanggal">-</div>
-                        </div>
-                        <div class="col-6">
-                            <div class="small text-muted">Status Terkini</div>
-                            <div id="pubModalStatus">-</div>
+                        <div class="col-12">
+                            <div class="small text-muted mb-1">Posisi Saat Ini</div>
+                            <div id="pubModalPosisi">-</div>
                         </div>
                     </div>
-                    <div class="alert-custom alert-custom-primary mb-0">
+                    <div class="alert-custom alert-custom-primary mb-0" id="pubModalNoteBox">
                         <i class="bi bi-info-circle-fill alert-custom-icon"></i>
                         <div class="alert-custom-content small" id="pubModalKeterangan">-</div>
                     </div>
@@ -451,7 +652,6 @@
             </div>
         </div>
     </div>
-
     <!-- =========================================================
          TENTANG SISTEM & TUJUAN (4 KARTU KEUNGGULAN)
     ========================================================== -->
@@ -534,8 +734,51 @@
                 </p>
             </div>
 
+            @php
+                $projectManager = collect($timDeveloper)->firstWhere('peran', 'Project Manager');
+                $anggotaDeveloper = collect($timDeveloper)->reject(fn ($d) => ($d['peran'] ?? '') === 'Project Manager')->values();
+            @endphp
+
+            {{-- Tingkat 1 (Atas): Project Manager --}}
+            @if ($projectManager)
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8 col-lg-5">
+                        <div class="dev-card dev-card-pm">
+                            <div class="team-avatar-ring">
+                                @if (!empty($projectManager['foto']))
+                                    <img src="{{ asset($projectManager['foto']) }}" alt="{{ $projectManager['nama'] }}">
+                                @else
+                                    <div class="team-avatar-placeholder" aria-label="Foto belum tersedia">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                @endif
+                                <span class="dev-role-icon-badge" title="{{ $projectManager['peran'] }}">
+                                    <i class="bi bi-diagram-3-fill"></i>
+                                </span>
+                            </div>
+
+                            <span class="dev-role-pill">
+                                <span>{{ $projectManager['urutan'] }}</span> &bull; <span>{{ $projectManager['peran'] }}</span>
+                            </span>
+
+                            <h5 class="fw-bold mb-1" style="font-size: 1.12rem; color: var(--text-main);">{{ $projectManager['nama'] }}</h5>
+                            <div class="small fw-semibold mb-3" style="color: #0B3B2D;">{{ $projectManager['divisi'] }}</div>
+
+                            <p class="small text-muted mb-4" style="line-height: 1.65;">{{ $projectManager['deskripsi'] }}</p>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-2 mt-auto">
+                                @foreach ($projectManager['keahlian'] as $skill)
+                                    <span class="dev-skill-tag">{{ $skill }}</span>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Tingkat 2 (Bawah, Sejajar): Tim Developer --}}
             <div class="row g-4 justify-content-center">
-                @foreach ($timDeveloper as $dev)
+                @foreach ($anggotaDeveloper as $dev)
                     <div class="col-md-6 col-lg-4">
                         <div class="dev-card">
                             <div class="team-avatar-ring">
@@ -690,43 +933,40 @@
                 });
             });
 
-            // Filter & Detail Tabel Publik Pengajuan Disetujui
-            const pubTbody = document.querySelector('#tablePublikVerifikasi tbody');
+            // Papan Antrian Publik: tab, filter, dan detail
+            const pubTabs = document.querySelectorAll('.queue-tab');
+            const pubPanes = document.querySelectorAll('.queue-pane');
             const pubFilterTim = document.getElementById('pubFilterTim');
             const pubSearch = document.getElementById('pubSearchVerif');
-            const pubStatusBtns = document.querySelectorAll('.pub-status-btn');
             const pubVisibleCount = document.getElementById('pubVisibleCount');
             const pubEmptyState = document.getElementById('pubEmptyState');
-            let pubActiveStatus = '';
+            let pubActiveTab = 'aktif';
 
             function applyPubFilter() {
-                if (!pubTbody) return;
                 const timVal = pubFilterTim.value;
                 const qVal = pubSearch.value.trim().toLowerCase();
                 let visible = 0;
 
-                pubTbody.querySelectorAll('tr').forEach(row => {
-                    const matchStatus = !pubActiveStatus || row.dataset.status === pubActiveStatus;
-                    const matchTim = !timVal || row.dataset.tim === timVal;
-                    const matchQ = !qVal || row.dataset.search.includes(qVal);
-                    const show = matchStatus && matchTim && matchQ;
-                    row.classList.toggle('d-none', !show);
-                    if (show) visible++;
+                pubPanes.forEach(pane => {
+                    const isActive = pane.dataset.pane === pubActiveTab;
+                    pane.classList.toggle('d-none', !isActive);
+                    if (!isActive) return;
+                    pane.querySelectorAll('tbody tr').forEach(row => {
+                        const show = (!timVal || row.dataset.tim === timVal) && (!qVal || row.dataset.search.includes(qVal));
+                        row.classList.toggle('d-none', !show);
+                        if (show) visible++;
+                    });
                 });
 
                 pubVisibleCount.textContent = visible;
                 pubEmptyState.classList.toggle('d-none', visible > 0);
             }
 
-            pubStatusBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    pubStatusBtns.forEach(b => {
-                        b.classList.remove('btn-custom-primary');
-                        b.classList.add('btn-custom-light');
-                    });
-                    this.classList.remove('btn-custom-light');
-                    this.classList.add('btn-custom-primary');
-                    pubActiveStatus = this.dataset.status;
+            pubTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    pubTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    pubActiveTab = this.dataset.tab;
                     applyPubFilter();
                 });
             });
@@ -734,22 +974,58 @@
             if (pubFilterTim) pubFilterTim.addEventListener('change', applyPubFilter);
             if (pubSearch) pubSearch.addEventListener('input', applyPubFilter);
 
-            if (pubTbody) {
-                pubTbody.addEventListener('click', function (e) {
-                    const btn = e.target.closest('.btn-pub-detail');
-                    if (!btn) return;
-                    const data = JSON.parse(btn.closest('tr').dataset.json);
-                    document.getElementById('pubModalKode').textContent = `${data.kode} • Diverifikasi oleh ${data.verifikator}`;
-                    document.getElementById('pubModalKegiatan').textContent = data.kegiatan;
-                    document.getElementById('pubModalTim').textContent = `${data.tim} (${data.pengaju})`;
-                    document.getElementById('pubModalNominal').textContent = 'Rp ' + Number(data.nominal).toLocaleString('id-ID');
-                    document.getElementById('pubModalTanggal').textContent = data.tgl_disetujui;
-                    document.getElementById('pubModalStatus').innerHTML = `<span class="badge-table ${data.badge}">${data.status}</span>`;
-                    document.getElementById('pubModalKeterangan').textContent = data.keterangan;
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.btn-pub-detail');
+                if (!btn) return;
+                const d = JSON.parse(btn.closest('tr').dataset.json);
+                const rp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+                const miniSteps = (current, stuck) => {
+                    let html = '<div class="mini-steps">';
+                    for (let s = 1; s <= 4; s++) {
+                        const cls = s < current ? 'done' : (s === current ? (stuck ? 'stuck' : 'current') : '');
+                        html += `<span class="mini-step ${cls}">${s}</span>`;
+                        if (s < 4) html += `<span class="mini-step-line ${s < current ? 'done' : ''}"></span>`;
+                    }
+                    return html + '</div>';
+                };
 
-                    bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPublikDetail')).show();
-                });
-            }
+                document.getElementById('pubModalKegiatan').textContent = d.kegiatan;
+                document.getElementById('pubModalTim').textContent = d.tim;
+                document.getElementById('pubModalNominal').textContent = rp(d.nominal);
+
+                const noteBox = document.getElementById('pubModalNoteBox');
+                noteBox.classList.remove('alert-custom-primary', 'alert-custom-warning', 'alert-custom-success');
+
+                if (d.jenis === 'aktif') {
+                    const rev = d.revisi > 0 ? ` (Revisi -R${d.revisi})` : '';
+                    document.getElementById('pubModalTitle').textContent = `Antrian #${String(d.no).padStart(2, '0')}${rev}`;
+                    document.getElementById('pubModalKode').textContent = `${d.kode} • Masuk ${d.tgl_masuk}`;
+                    document.getElementById('pubModalPosisi').innerHTML = miniSteps(d.tahap, false) +
+                        `<div class="small fw-bold mt-1" style="color:#0B3B2D;">Tahap ${d.tahap}/4: ${d.tahap_label}</div>`;
+                    noteBox.classList.add('alert-custom-primary');
+                    document.getElementById('pubModalKeterangan').textContent = d.keterangan;
+                } else if (d.jenis === 'pending') {
+                    const ownerBadge = d.pemilik_aksi === 'tim'
+                        ? '<span class="action-owner-badge owner-tim mt-2"><i class="bi bi-person-gear"></i> Menunggu Perbaikan Tim</span>'
+                        : '<span class="action-owner-badge owner-admin mt-2"><i class="bi bi-shield-check"></i> Menunggu Konfirmasi Admin</span>';
+                    document.getElementById('pubModalTitle').textContent = `Pending — Asal Antrian #${String(d.no_asal).padStart(2, '0')}`;
+                    document.getElementById('pubModalKode').textContent = `${d.kode} • Ditahan ${d.tgl_ditahan}`;
+                    document.getElementById('pubModalPosisi').innerHTML = miniSteps(d.tahap, true) +
+                        `<div class="small fw-bold mt-1 text-danger">Tertahan di tahap ${d.tahap}/4: ${d.tahap_label}</div>` +
+                        ownerBadge;
+                    noteBox.classList.add('alert-custom-warning');
+                    document.getElementById('pubModalKeterangan').innerHTML = `<strong>Catatan:</strong> ${d.alasan}<br><span class="text-muted">${d.keterangan}</span>`;
+                } else {
+                    document.getElementById('pubModalTitle').textContent = 'Dana Sudah Cair';
+                    document.getElementById('pubModalKode').textContent = `${d.kode} • Cair ${d.tgl_cair}`;
+                    document.getElementById('pubModalPosisi').innerHTML = miniSteps(5, false) +
+                        '<div class="small fw-bold mt-1 text-success">Seluruh tahap selesai</div>';
+                    noteBox.classList.add('alert-custom-success');
+                    document.getElementById('pubModalKeterangan').textContent = d.keterangan;
+                }
+
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPublikDetail')).show();
+            });
         });
     </script>
 </body>

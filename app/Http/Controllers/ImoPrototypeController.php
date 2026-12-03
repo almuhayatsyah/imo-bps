@@ -41,7 +41,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Kuasa Pengguna Anggaran',
                 'nip' => '198306302006022001',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-                'foto' => 'assets/images/profil/nuri.png',
+                'foto' => 'assets/images/profil/nuri.webp',
             ],
             [
                 'nama' => 'Ghifari Azka Wali, S.Tr.Stat',
@@ -65,7 +65,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Bendahara Pengeluaran',
                 'nip' => '199605312022032010',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => 'assets/images/profil/miya.png',
+                'foto' => 'assets/images/profil/miya.webp',
             ],
              [
                 'nama' => 'Syahputra Raiza, A.Md',
@@ -73,7 +73,7 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Staf Pengelola Keuangan (PPABP)',
                 'nip' => '198811242022031002',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => 'assets/images/profil/rayza.jpeg',
+                'foto' => 'assets/images/profil/rayza.webp',
             ],
              [
                 'nama' => 'Reza Aulya, A.Md.Kom',
@@ -81,24 +81,36 @@ class ImoPrototypeController extends Controller
                 'peran' => 'Staf Pengelola Keuangan',
                 'nip' => '199712242024211004',
                 'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
-                'foto' => 'assets/images/profil/reza.png',
+                'foto' => 'assets/images/profil/reza.webp',
             ],
             
         ];
 
         $timDeveloper = [
-            [
+
+             [
                 'urutan' => '01',
+                'nama' => 'Hafidh Nasution, S.Tr.Stat ',
+                'peran' => 'Project Manager',
+                'divisi' => 'Pranata Komputer Ahli Pertama',
+                'icon' => 'bi-code-slash',
+                'deskripsi' => 'Mengkoordinasikan seluruh tahapan pengembangan, mulai dari perencanaan, alokasi tugas developer, monitoring progres, hingga memastikan kualitas kode dan dokumentasi.',
+                'keahlian' => ['Laravel 12', 'PHP', 'Bootstrap 5', 'java script', 'css', 'System Architecture'],
+                'foto' => 'assets/images/profil/hafid.webp',
+            ],
+
+            [
+                'urutan' => '02',
                 'nama' => 'Almuhayatsyah, S.Kom',
                 'peran' => 'Fullstack Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-code-slash',
                 'deskripsi' => 'Merancang arsitektur aplikasi end-to-end, mengintegrasikan alur bisnis pengelolaan POK, verifikasi pencairan, hingga pelaporan SPJ.',
-                'keahlian' => ['Laravel 12', 'PHP', 'System Architecture'],
+                'keahlian' => ['Laravel 12', 'PHP', 'Bootstrap 5', 'java script', 'css', 'System Architecture'],
                 'foto' => 'assets/images/profil/ayat.jpeg',
             ],
             [
-                'urutan' => '02',
+                'urutan' => '03',
                 'nama' => 'Nadia Pramesti, S.Kom',
                 'peran' => 'Database Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
@@ -108,101 +120,96 @@ class ImoPrototypeController extends Controller
                 'foto' => 'assets/images/profil/neneng.jpeg',
             ],
             [
-                'urutan' => '03',
+                'urutan' => '04',
                 'nama' => 'Andini, S.Kom',
                 'peran' => 'Frontend Developer',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-window-sidebar',
                 'deskripsi' => 'Mengembangkan antarmuka pengguna yang modern, responsif, dan intuitif — termasuk keranjang pengajuan dana dan pelacak status interaktif.',
-                'keahlian' => ['Bootstrap 5', 'Blade UI', 'JavaScript'],
+                'keahlian' => ['Bootstrap 5', 'css', 'java script',],
                 'foto' => 'assets/images/profil/dini.jpeg',
             ],
+
+            
         ];
 
-        $daftarTerverifikasi = [
+        // Tahap antrian: 1 Cek Staf Keuangan, 2 Persetujuan PPK, 3 Penerbitan SPM (PPSPM), 4 Pencairan Bendahara
+        // Nomor antrian bersifat global berdasarkan waktu masuk. Berkas hasil perbaikan (-R1) lanjut dari tahap terakhir.
+        $antrianAktif = [
             [
-                'kode' => 'PGJ-2026-040',
-                'tim' => 'Tim Statistik Sosial',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pengawasan Lapangan Susenas Kor & Modul',
-                'tgl_disetujui' => '20 Nov 2026',
-                'nominal' => 6450000,
-                'status' => 'Disetujui — Siap Cair',
-                'badge' => 'pending',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Pengajuan telah disetujui. Menunggu proses transfer pencairan dari Bendahara Pengeluaran.',
+                'no' => 1, 'revisi' => 0, 'kode' => 'NP-041', 'tim' => 'Tim Neraca Produksi',
+                'kegiatan' => 'Pelatihan Petugas SKTNP Triwulan IV', 'nominal' => 2692000,
+                'tahap' => 4, 'tahap_label' => 'Pencairan Bendahara', 'tgl_masuk' => '24 Nov 2026',
+                'keterangan' => 'Berkas sudah lolos seluruh verifikasi dan sedang diproses pencairannya oleh Bendahara Pengeluaran.',
             ],
             [
-                'kode' => 'PGJ-2026-037',
-                'tim' => 'Subbag Umum',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Rapat Koordinasi Evaluasi Kinerja Satker',
-                'tgl_disetujui' => '11 Nov 2026',
-                'nominal' => 4200000,
-                'status' => 'Dana Dicairkan',
-                'badge' => 'success',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Dana telah ditransfer via rekening UP Bendahara (Ref: TRF-BPS1115-081). Silakan unggah bukti SPJ setelah kegiatan.',
+                'no' => 2, 'revisi' => 1, 'kode' => 'SOS-040', 'tim' => 'Tim Statistik Sosial',
+                'kegiatan' => 'Pengawasan Lapangan Susenas Kor & Modul', 'nominal' => 6450000,
+                'tahap' => 3, 'tahap_label' => 'Penerbitan SPM (PPSPM)', 'tgl_masuk' => '24 Nov 2026',
+                'keterangan' => 'Berkas hasil perbaikan (-R1) kembali ke tahap terakhirnya dan sedang diterbitkan SPM oleh PPSPM.',
             ],
             [
-                'kode' => 'PGJ-2026-035',
-                'tim' => 'Tim Neraca Produksi',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pelatihan Petugas SKTNP Gelombang I',
-                'tgl_disetujui' => '05 Nov 2026',
-                'nominal' => 2692000,
-                'status' => 'Dana Dicairkan',
-                'badge' => 'success',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Dana dicairkan dan berkas SPJ sedang dalam tahap verifikasi akhir Bendahara.',
+                'no' => 3, 'revisi' => 0, 'kode' => 'DIS-043', 'tim' => 'Tim Statistik Distribusi',
+                'kegiatan' => 'Pencacahan Survei Harga Produsen Perdesaan', 'nominal' => 2850000,
+                'tahap' => 2, 'tahap_label' => 'Persetujuan PPK', 'tgl_masuk' => '25 Nov 2026',
+                'keterangan' => 'Berkas sedang diperiksa dan menunggu persetujuan Pejabat Pembuat Komitmen.',
             ],
             [
-                'kode' => 'PGJ-2026-034',
-                'tim' => 'Tim Statistik Sosial',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Briefing Petugas Pendataan Potensi Desa (Podes)',
-                'tgl_disetujui' => '02 Nov 2026',
-                'nominal' => 5400000,
-                'status' => 'Dana Dicairkan',
-                'badge' => 'success',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Dana telah dicairkan. Bukti SPJ dan sisa kembalian Rp 215.000 telah diterima untuk verifikasi.',
+                'no' => 4, 'revisi' => 0, 'kode' => 'UM-044', 'tim' => 'Subbag Umum',
+                'kegiatan' => 'Rapat Koordinasi Evaluasi Kinerja Satker', 'nominal' => 4200000,
+                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_masuk' => '26 Nov 2026',
+                'keterangan' => 'Berkas baru masuk dan sedang dicek kelengkapan awal oleh Staf Pengelola Keuangan.',
             ],
             [
-                'kode' => 'PGJ-2026-030',
-                'tim' => 'Tim Statistik Produksi',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Supervisi Lapangan Survei Ubinan Padi',
-                'tgl_disetujui' => '24 Okt 2026',
-                'nominal' => 3600000,
-                'status' => 'Selesai',
-                'badge' => 'success',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Pencairan dan pertanggungjawaban SPJ telah terverifikasi lengkap dan selesai diarsipkan.',
-            ],
-            [
-                'kode' => 'PGJ-2026-028',
-                'tim' => 'Tim Statistik Distribusi',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pencacahan Survei Harga Produsen Perdesaan',
-                'tgl_disetujui' => '18 Okt 2026',
-                'nominal' => 2850000,
-                'status' => 'Selesai',
-                'badge' => 'success',
-                'verifikator' => 'Lorem Ipsum',
-                'keterangan' => 'Seluruh tahapan pencairan dan SPJ kegiatan telah diverifikasi selesai.',
+                'no' => 5, 'revisi' => 0, 'kode' => 'PRO-045', 'tim' => 'Tim Statistik Produksi',
+                'kegiatan' => 'Supervisi Lapangan Survei Ubinan Padi', 'nominal' => 3600000,
+                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_masuk' => '27 Nov 2026',
+                'keterangan' => 'Berkas baru masuk dan menunggu giliran dicek Staf Pengelola Keuangan.',
             ],
         ];
 
-        $timFilterPublik = collect($daftarTerverifikasi)->pluck('tim')->unique()->values()->all();
+        // Berkas yang keluar sementara dari antrian. pemilik_aksi: 'tim' = menunggu perbaikan tim, 'admin' = menunggu konfirmasi admin
+        $antrianPending = [
+            [
+                'no_asal' => 3, 'kode' => 'IPDS-039', 'tim' => 'Tim IPDS',
+                'kegiatan' => 'Pengolahan Data & Pemutakhiran Peta Digital', 'nominal' => 1850000,
+                'tahap' => 2, 'tahap_label' => 'Persetujuan PPK', 'tgl_ditahan' => '25 Nov 2026',
+                'alasan' => 'Volume ATK tidak sesuai dengan RAB kegiatan. Mohon sesuaikan dan unggah ulang.',
+                'pemilik_aksi' => 'tim',
+                'keterangan' => 'Tim perlu memperbaiki pengajuan. Setelah dikonfirmasi admin, berkas kembali ke tahap Persetujuan PPK dengan tanda -R1.',
+            ],
+            [
+                'no_asal' => 2, 'kode' => 'NP-042', 'tim' => 'Tim Neraca Produksi',
+                'kegiatan' => 'Rapat Rekonsiliasi Data PDRB Triwulan III', 'nominal' => 1268000,
+                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_ditahan' => '26 Nov 2026',
+                'alasan' => 'Perbaikan sudah dikirim tim (daftar hadir dilengkapi). Menunggu pengecekan ulang admin.',
+                'pemilik_aksi' => 'admin',
+                'keterangan' => 'Tim sudah memperbaiki berkas. Admin sedang meninjau, lalu berkas kembali ke tahap Cek Staf Keuangan dengan tanda -R1.',
+            ],
+        ];
 
-        return view('landing', compact('keunggulan', 'timKeuangan', 'timDeveloper', 'daftarTerverifikasi', 'timFilterPublik'));
+        $antrianSelesai = [
+            [
+                'kode' => 'UM-037', 'tim' => 'Subbag Umum', 'kegiatan' => 'Rapat Koordinasi Internal Triwulan III',
+                'nominal' => 3100000, 'tgl_cair' => '11 Nov 2026', 'status' => 'Dana Dicairkan',
+                'keterangan' => 'Dana telah ditransfer. Silakan unggah bukti SPJ setelah kegiatan melalui portal tim.',
+            ],
+            [
+                'kode' => 'NP-035', 'tim' => 'Tim Neraca Produksi', 'kegiatan' => 'Pelatihan Petugas SKTNP Gelombang I',
+                'nominal' => 2692000, 'tgl_cair' => '05 Nov 2026', 'status' => 'Dana Dicairkan',
+                'keterangan' => 'Dana telah dicairkan dan berkas SPJ sedang diverifikasi akhir oleh Bendahara.',
+            ],
+            [
+                'kode' => 'SOS-034', 'tim' => 'Tim Statistik Sosial', 'kegiatan' => 'Briefing Petugas Pendataan Potensi Desa (Podes)',
+                'nominal' => 5400000, 'tgl_cair' => '02 Nov 2026', 'status' => 'Selesai (SPJ Lengkap)',
+                'keterangan' => 'Pencairan dan pertanggungjawaban SPJ telah terverifikasi lengkap.',
+            ],
+        ];
+
+        $timFilterPublik = collect($antrianAktif)->merge($antrianPending)->merge($antrianSelesai)
+            ->pluck('tim')->unique()->values()->all();
+
+        return view('landing', compact('keunggulan', 'timKeuangan', 'timDeveloper', 'antrianAktif', 'antrianPending', 'antrianSelesai', 'timFilterPublik'));
     }
 
     /**

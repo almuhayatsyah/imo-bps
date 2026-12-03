@@ -1,4 +1,4 @@
 1. perubahan teletak pada penambahan kolom status di landing page yaitu (proses antrian yg terstruktur ) dan juga membuat sistem antrian terliihat di landing page 
 2. Penambhan kode MAK pada dashboard pegawai
 3. penambahan tim keungan dan tim devloper
-4.                              
+4.   jkhufh                           
