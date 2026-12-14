@@ -76,6 +76,18 @@
                 setTimeout(() => el.remove(), 300);
             }, 4000);
         };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            @if (session('success'))
+                window.showImoToast(@json(session('success')), 'success');
+            @endif
+            @if (session('warning'))
+                window.showImoToast(@json(session('warning')), 'warning');
+            @endif
+            @if (session('error'))
+                window.showImoToast(@json(session('error')), 'danger');
+            @endif
+        });
     </script>
 
     @stack('scripts')

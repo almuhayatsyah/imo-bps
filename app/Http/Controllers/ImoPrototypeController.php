@@ -2,12 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Anggaran;
+use App\Models\DetailAnggaran;
+use App\Models\Pembayaran;
+use App\Models\PengajuanHonor;
+use App\Models\Spj;
+use App\Models\TimKerja;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ImoPrototypeController extends Controller
 {
     /**
-     * 1. Landing Page Publik (/)
+     * 1. Landing Page Publik (/) — Papan Antrian Publik terhubung ke DB `imobps`
      */
     public function landing(): View
     {
@@ -40,65 +49,62 @@ class ImoPrototypeController extends Controller
                 'jabatan' => 'Kepala Kantor',
                 'peran' => 'Kuasa Pengguna Anggaran',
                 'nip' => '198306302006022001',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+                'deskripsi' => 'Penanggung jawab utama otorisasi kebijakan anggaran dan pelaksanaan DIPA satker BPS Kabupaten Nagan Raya.',
                 'foto' => 'assets/images/profil/nuri.webp',
             ],
             [
-                'nama' => 'Ghifari Azka Wali, S.Tr.Stat',
+                'nama' => 'Ghiffari Azka Wali, S.Tr.Stat',
                 'jabatan' => 'Statistisi Ahli Pertama',
                 'peran' => 'Pejabat Pembuat Komitmen',
                 'nip' => '199803222019121003',
-                'deskripsi' => 'bertanggung jawab dalam mengelola dan mengendalikan pelaksanaan anggaran kegiatan statistik.',
+                'deskripsi' => 'Bertanggung jawab dalam mengelola dan mengendalikan pelaksanaan anggaran kegiatan statistik serta menerbitkan SPP.',
                 'foto' => 'assets/images/profil/ghifari.png',
             ],
-             [
-                'nama' => 'Fitra Rustam, S.E',
+            [
+                'nama' => 'Fitra Rustam, SE',
                 'jabatan' => 'Kasubbag Umum',
-                'peran' => 'Pejabat Penandatanganan Surat Perintah Membayar',
+                'peran' => 'Pejabat Penandatangan Surat Perintah Membayar',
                 'nip' => '198805182008011001',
                 'deskripsi' => 'Bertanggung jawab memeriksa dokumen permintaan pembayaran dari PPK sebelum menerbitkan dan menandatangani SPM.',
                 'foto' => 'assets/images/profil/fitra.png',
             ],
-             [
-                'nama' => 'Mia Maysura Syahmara, A,Md ',
+            [
+                'nama' => 'Mia Maysura Syahmara, A.Md',
                 'jabatan' => 'Statistisi Terampil',
                 'peran' => 'Bendahara Pengeluaran',
                 'nip' => '199605312022032010',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'deskripsi' => 'Mengelola pencairan dana UP/LS kepada tim teknis serta memverifikasi kelengkapan bukti SPJ.',
                 'foto' => 'assets/images/profil/miya.webp',
             ],
-             [
-                'nama' => 'Syahputra Raiza, A.Md',
+            [
+                'nama' => 'Syaputra Raiza, A.Md',
                 'jabatan' => 'Statistisi Terampil',
                 'peran' => 'Staf Pengelola Keuangan (PPABP)',
                 'nip' => '198811242022031002',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'deskripsi' => 'Membantu verifikasi awal dokumen pengajuan, perhitungan honorarium petugas, dan kepatuhan standar biaya.',
                 'foto' => 'assets/images/profil/rayza.webp',
             ],
-             [
+            [
                 'nama' => 'Reza Aulya, A.Md.Kom',
                 'jabatan' => 'Pranata Komputer Terampil',
                 'peran' => 'Staf Pengelola Keuangan',
                 'nip' => '199712242024211004',
-                'deskripsi' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+                'deskripsi' => 'Mendukung pemeriksaan administrasi berkas pengajuan serta pengarsipan dokumen pertanggungjawaban keuangan.',
                 'foto' => 'assets/images/profil/reza.webp',
             ],
-            
         ];
 
         $timDeveloper = [
-
-             [
+            [
                 'urutan' => '01',
                 'nama' => 'Hafidh Nasution, S.Tr.Stat ',
                 'peran' => 'Project Manager',
                 'divisi' => 'Pranata Komputer Ahli Pertama',
-                'icon' => 'bi-code-slash',
+                'icon' => 'bi-diagram-3-fill',
                 'deskripsi' => 'Mengkoordinasikan seluruh tahapan pengembangan, mulai dari perencanaan, alokasi tugas developer, monitoring progres, hingga memastikan kualitas kode dan dokumentasi.',
                 'keahlian' => ['Laravel 12', 'PHP', 'Bootstrap 5', 'java script', 'css', 'System Architecture'],
                 'foto' => 'assets/images/profil/hafid.webp',
             ],
-
             [
                 'urutan' => '02',
                 'nama' => 'Almuhayatsyah, S.Kom',
@@ -126,94 +132,100 @@ class ImoPrototypeController extends Controller
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-window-sidebar',
                 'deskripsi' => 'Mengembangkan antarmuka pengguna yang modern, responsif, dan intuitif — termasuk keranjang pengajuan dana dan pelacak status interaktif.',
-                'keahlian' => ['Bootstrap 5', 'css', 'java script',],
+                'keahlian' => ['Bootstrap 5', 'css', 'java script'],
                 'foto' => 'assets/images/profil/dini.jpeg',
             ],
-
-            
         ];
 
-        // Tahap antrian: 1 Cek Staf Keuangan, 2 Persetujuan PPK, 3 Penerbitan SPM (PPSPM), 4 Pencairan Bendahara
-        // Nomor antrian bersifat global berdasarkan waktu masuk. Berkas hasil perbaikan (-R1) lanjut dari tahap terakhir.
-        $antrianAktif = [
-            [
-                'no' => 1, 'revisi' => 0, 'kode' => 'NP-041', 'tim' => 'Tim Neraca Produksi',
-                'kegiatan' => 'Pelatihan Petugas SKTNP Triwulan IV', 'nominal' => 2692000,
-                'tahap' => 4, 'tahap_label' => 'Pencairan Bendahara', 'tgl_masuk' => '24 Nov 2026',
-                'keterangan' => 'Berkas sudah lolos seluruh verifikasi dan sedang diproses pencairannya oleh Bendahara Pengeluaran.',
-            ],
-            [
-                'no' => 2, 'revisi' => 1, 'kode' => 'SOS-040', 'tim' => 'Tim Statistik Sosial',
-                'kegiatan' => 'Pengawasan Lapangan Susenas Kor & Modul', 'nominal' => 6450000,
-                'tahap' => 3, 'tahap_label' => 'Penerbitan SPM (PPSPM)', 'tgl_masuk' => '24 Nov 2026',
-                'keterangan' => 'Berkas hasil perbaikan (-R1) kembali ke tahap terakhirnya dan sedang diterbitkan SPM oleh PPSPM.',
-            ],
-            [
-                'no' => 3, 'revisi' => 0, 'kode' => 'DIS-043', 'tim' => 'Tim Statistik Distribusi',
-                'kegiatan' => 'Pencacahan Survei Harga Produsen Perdesaan', 'nominal' => 2850000,
-                'tahap' => 2, 'tahap_label' => 'Persetujuan PPK', 'tgl_masuk' => '25 Nov 2026',
-                'keterangan' => 'Berkas sedang diperiksa dan menunggu persetujuan Pejabat Pembuat Komitmen.',
-            ],
-            [
-                'no' => 4, 'revisi' => 0, 'kode' => 'UM-044', 'tim' => 'Subbag Umum',
-                'kegiatan' => 'Rapat Koordinasi Evaluasi Kinerja Satker', 'nominal' => 4200000,
-                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_masuk' => '26 Nov 2026',
-                'keterangan' => 'Berkas baru masuk dan sedang dicek kelengkapan awal oleh Staf Pengelola Keuangan.',
-            ],
-            [
-                'no' => 5, 'revisi' => 0, 'kode' => 'PRO-045', 'tim' => 'Tim Statistik Produksi',
-                'kegiatan' => 'Supervisi Lapangan Survei Ubinan Padi', 'nominal' => 3600000,
-                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_masuk' => '27 Nov 2026',
-                'keterangan' => 'Berkas baru masuk dan menunggu giliran dicek Staf Pengelola Keuangan.',
-            ],
+        $heroStats = [
+            'total_pagu' => (float) Anggaran::sum('nominal_anggaran'),
+            'total_kegiatan' => Anggaran::distinct('kode_kegiatan')->count('kode_kegiatan'),
+            'total_item' => Anggaran::count(),
         ];
 
-        // Berkas yang keluar sementara dari antrian. pemilik_aksi: 'tim' = menunggu perbaikan tim, 'admin' = menunggu konfirmasi admin
-        $antrianPending = [
-            [
-                'no_asal' => 3, 'kode' => 'IPDS-039', 'tim' => 'Tim IPDS',
-                'kegiatan' => 'Pengolahan Data & Pemutakhiran Peta Digital', 'nominal' => 1850000,
-                'tahap' => 2, 'tahap_label' => 'Persetujuan PPK', 'tgl_ditahan' => '25 Nov 2026',
-                'alasan' => 'Volume ATK tidak sesuai dengan RAB kegiatan. Mohon sesuaikan dan unggah ulang.',
-                'pemilik_aksi' => 'tim',
-                'keterangan' => 'Tim perlu memperbaiki pengajuan. Setelah dikonfirmasi admin, berkas kembali ke tahap Persetujuan PPK dengan tanda -R1.',
-            ],
-            [
-                'no_asal' => 2, 'kode' => 'NP-042', 'tim' => 'Tim Neraca Produksi',
-                'kegiatan' => 'Rapat Rekonsiliasi Data PDRB Triwulan III', 'nominal' => 1268000,
-                'tahap' => 1, 'tahap_label' => 'Cek Staf Keuangan', 'tgl_ditahan' => '26 Nov 2026',
-                'alasan' => 'Perbaikan sudah dikirim tim (daftar hadir dilengkapi). Menunggu pengecekan ulang admin.',
-                'pemilik_aksi' => 'admin',
-                'keterangan' => 'Tim sudah memperbaiki berkas. Admin sedang meninjau, lalu berkas kembali ke tahap Cek Staf Keuangan dengan tanda -R1.',
-            ],
-        ];
+        $allPengajuan = PengajuanHonor::with(['tim', 'pembayaran', 'spj'])->get();
 
-        $antrianSelesai = [
-            [
-                'kode' => 'UM-037', 'tim' => 'Subbag Umum', 'kegiatan' => 'Rapat Koordinasi Internal Triwulan III',
-                'nominal' => 3100000, 'tgl_cair' => '11 Nov 2026', 'status' => 'Dana Dicairkan',
-                'keterangan' => 'Dana telah ditransfer. Silakan unggah bukti SPJ setelah kegiatan melalui portal tim.',
-            ],
-            [
-                'kode' => 'NP-035', 'tim' => 'Tim Neraca Produksi', 'kegiatan' => 'Pelatihan Petugas SKTNP Gelombang I',
-                'nominal' => 2692000, 'tgl_cair' => '05 Nov 2026', 'status' => 'Dana Dicairkan',
-                'keterangan' => 'Dana telah dicairkan dan berkas SPJ sedang diverifikasi akhir oleh Bendahara.',
-            ],
-            [
-                'kode' => 'SOS-034', 'tim' => 'Tim Statistik Sosial', 'kegiatan' => 'Briefing Petugas Pendataan Potensi Desa (Podes)',
-                'nominal' => 5400000, 'tgl_cair' => '02 Nov 2026', 'status' => 'Selesai (SPJ Lengkap)',
-                'keterangan' => 'Pencairan dan pertanggungjawaban SPJ telah terverifikasi lengkap.',
-            ],
-        ];
+        $antrianAktif = $allPengajuan
+            ->filter(fn ($p) => ! $p->is_pending && in_array($p->status, ['Menunggu Verifikasi', 'Disetujui']))
+            ->sortBy('antrian')
+            ->values()
+            ->map(function ($p, $idx) {
+                return [
+                    'no' => $p->antrian ?? ($idx + 1),
+                    'revisi' => (int) $p->revisi_ke,
+                    'kode' => $p->kode_pengajuan ?: ('PGJ-' . $p->id),
+                    'tim' => $p->tim?->nama_tim ?? 'Tim Kerja',
+                    'kegiatan' => $p->nama_kegiatan,
+                    'nominal' => (float) $p->nominal,
+                    'tahap' => (int) $p->tahap,
+                    'tahap_label' => $p->tahap_label,
+                    'tgl_masuk' => $p->created_at?->format('d M Y') ?? date('d M Y'),
+                    'keterangan' => $p->catatan_revisi ?: "Berkas berada pada tahap {$p->tahap}/4 ({$p->tahap_label}).",
+                ];
+            })
+            ->values()
+            ->all();
 
-        $timFilterPublik = collect($antrianAktif)->merge($antrianPending)->merge($antrianSelesai)
-            ->pluck('tim')->unique()->values()->all();
+        $antrianPending = $allPengajuan
+            ->filter(fn ($p) => $p->is_pending)
+            ->sortByDesc('tgl_ditahan')
+            ->values()
+            ->map(function ($p) {
+                return [
+                    'no_asal' => (int) ($p->antrian ?? 1),
+                    'kode' => $p->kode_pengajuan ?: ('PGJ-' . $p->id),
+                    'tim' => $p->tim?->nama_tim ?? 'Tim Kerja',
+                    'kegiatan' => $p->nama_kegiatan,
+                    'nominal' => (float) $p->nominal,
+                    'tahap' => (int) $p->tahap,
+                    'tahap_label' => $p->tahap_label,
+                    'tgl_ditahan' => $p->tgl_ditahan?->format('d M Y') ?? date('d M Y'),
+                    'alasan' => $p->catatan_revisi ?: 'Perlu penyesuaian dokumen pengajuan.',
+                    'pemilik_aksi' => $p->pemilik_aksi === 'admin' ? 'admin' : 'tim',
+                    'keterangan' => $p->pemilik_aksi === 'admin'
+                        ? "Tim sudah mengirim perbaikan. Admin meninjau, lalu berkas kembali ke tahap {$p->tahap_label} dengan tanda -R" . ($p->revisi_ke + 1) . '.'
+                        : "Tim perlu memperbaiki pengajuan. Setelah dikonfirmasi admin, berkas kembali ke tahap {$p->tahap_label} dengan tanda -R" . ($p->revisi_ke + 1) . '.',
+                ];
+            })
+            ->values()
+            ->all();
 
-        return view('landing', compact('keunggulan', 'timKeuangan', 'timDeveloper', 'antrianAktif', 'antrianPending', 'antrianSelesai', 'timFilterPublik'));
+        $antrianSelesai = $allPengajuan
+            ->filter(fn ($p) => in_array($p->status, ['Dicairkan', 'Selesai']))
+            ->sortByDesc('id')
+            ->values()
+            ->map(function ($p) {
+                $statusLabel = $p->status === 'Selesai'
+                    ? 'Selesai (SPJ Lengkap)'
+                    : ($p->spj ? 'Dana Dicairkan (SPJ Masuk)' : 'Dana Dicairkan');
+                return [
+                    'kode' => $p->kode_pengajuan ?: ('PGJ-' . $p->id),
+                    'tim' => $p->tim?->nama_tim ?? 'Tim Kerja',
+                    'kegiatan' => $p->nama_kegiatan,
+                    'nominal' => (float) $p->nominal,
+                    'tgl_cair' => $p->pembayaran?->tgl_pembayaran?->format('d M Y') ?? ($p->created_at?->format('d M Y') ?? date('d M Y')),
+                    'status' => $statusLabel,
+                    'keterangan' => $p->status === 'Selesai'
+                        ? 'Pencairan dan pertanggungjawaban SPJ telah terverifikasi lengkap.'
+                        : 'Dana telah ditransfer Bendahara. Silakan unggah bukti SPJ melalui portal tim.',
+                ];
+            })
+            ->values()
+            ->all();
+
+        $timFilterPublik = collect($antrianAktif)
+            ->merge($antrianPending)
+            ->merge($antrianSelesai)
+            ->pluck('tim')
+            ->unique()
+            ->values()
+            ->all();
+
+        return view('landing', compact('keunggulan', 'timKeuangan', 'timDeveloper', 'heroStats', 'antrianAktif', 'antrianPending', 'antrianSelesai', 'timFilterPublik'));
     }
 
     /**
-     * Halaman Login (/login)
+     * Halaman Login (/login) — Tetap mode demo cepat (menunggu integrasi SSO BPS)
      */
     public function login(): View
     {
@@ -225,157 +237,179 @@ class ImoPrototypeController extends Controller
      */
     public function dashboard(): View
     {
-        return view('dashboard');
+        $ringkasan = [
+            'total_pagu' => (float) Anggaran::sum('nominal_anggaran'),
+            'total_kegiatan' => Anggaran::distinct('kode_kegiatan')->count('kode_kegiatan'),
+            'total_item' => Anggaran::count(),
+            'pagu_aktif' => (float) Anggaran::where('is_blocked', false)->sum('nominal_anggaran'),
+            'item_aktif' => Anggaran::where('is_blocked', false)->count(),
+            'pagu_blokir' => (float) Anggaran::where('is_blocked', true)->sum('nominal_anggaran'),
+            'item_blokir' => Anggaran::where('is_blocked', true)->count(),
+            'total_realisasi' => (float) Anggaran::sum('realisasi_anggaran'),
+        ];
+
+        $pengajuanTerbaru = PengajuanHonor::with(['tim', 'pegawai', 'spj'])
+            ->orderByDesc('id')
+            ->limit(6)
+            ->get();
+
+        $bulanIndo = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        $monthlyLabels = [];
+        $monthlyPengajuan = [];
+        $monthlyRealisasi = [];
+
+        for ($i = 7; $i >= 0; $i--) {
+            $monthDate = now()->subMonths($i);
+            $monthlyLabels[] = $bulanIndo[(int) $monthDate->month] . ' ' . $monthDate->format('y');
+
+            $monthlyPengajuan[] = (float) PengajuanHonor::whereYear('created_at', $monthDate->year)
+                ->whereMonth('created_at', $monthDate->month)
+                ->sum('nominal');
+
+            $monthlyRealisasi[] = (float) \App\Models\Pembayaran::whereYear('created_at', $monthDate->year)
+                ->whereMonth('created_at', $monthDate->month)
+                ->sum('nominal_dicairkan');
+        }
+
+        $countSelesai = PengajuanHonor::where('status', 'Selesai')->count();
+        $countRevisi = PengajuanHonor::where('status', 'Revisi')->count();
+        $countTotal = PengajuanHonor::count();
+        $countProses = max(0, $countTotal - $countSelesai - $countRevisi);
+
+        $pctSelesai = $countTotal > 0 ? (int) round(($countSelesai / $countTotal) * 100) : 0;
+        $pctRevisi = $countTotal > 0 ? (int) round(($countRevisi / $countTotal) * 100) : 0;
+        $pctProses = $countTotal > 0 ? max(0, 100 - $pctSelesai - $pctRevisi) : 0;
+
+        $sparkAktif = Anggaran::where('is_blocked', false)
+            ->selectRaw('kode_kegiatan, SUM(nominal_anggaran) as total')
+            ->groupBy('kode_kegiatan')
+            ->orderBy('kode_kegiatan')
+            ->limit(8)
+            ->pluck('total')
+            ->map(fn ($v) => round((float) $v / 1000000, 2))
+            ->values()
+            ->all();
+
+        $sparkBlokir = Anggaran::where('is_blocked', true)
+            ->selectRaw('kode_kegiatan, SUM(nominal_anggaran) as total')
+            ->groupBy('kode_kegiatan')
+            ->orderBy('kode_kegiatan')
+            ->limit(8)
+            ->pluck('total')
+            ->map(fn ($v) => round((float) $v / 1000000, 2))
+            ->values()
+            ->all();
+
+        if (count($sparkAktif) < 2) {
+            $sparkAktif = array_pad($sparkAktif, 6, 0);
+        }
+        if (count($sparkBlokir) < 2) {
+            $sparkBlokir = array_pad($sparkBlokir, 6, 0);
+        }
+
+        $chartData = [
+            'monthly_labels' => $monthlyLabels,
+            'monthly_pengajuan' => $monthlyPengajuan,
+            'monthly_realisasi' => $monthlyRealisasi,
+            'status_counts' => [$countSelesai, $countProses, $countRevisi],
+            'status_percentages' => [
+                'selesai' => $pctSelesai,
+                'proses' => $pctProses,
+                'revisi' => $pctRevisi,
+            ],
+            'status_total' => $countTotal,
+            'spark_aktif' => $sparkAktif,
+            'spark_blokir' => $sparkBlokir,
+        ];
+
+        return view('dashboard', compact('ringkasan', 'pengajuanTerbaru', 'chartData'));
     }
 
     /**
      * 2. Sisi Admin: Master Data POK & Lihat Anggaran (/anggaran)
      */
-    public function anggaran(): View
+    public function anggaran(Request $request): View
     {
         $ringkasan = [
-            'total_pagu' => 7686700000,
-            'total_kegiatan' => 18,
-            'total_item' => 589,
-            'pagu_aktif' => 7421001000,
-            'item_aktif' => 542,
-            'pagu_blokir' => 265697000,
-            'item_blokir' => 47,
+            'total_pagu' => (float) Anggaran::sum('nominal_anggaran'),
+            'total_kegiatan' => Anggaran::distinct('kode_kegiatan')->count('kode_kegiatan'),
+            'total_item' => Anggaran::count(),
+            'pagu_aktif' => (float) Anggaran::where('is_blocked', false)->sum('nominal_anggaran'),
+            'item_aktif' => Anggaran::where('is_blocked', false)->count(),
+            'pagu_blokir' => (float) Anggaran::where('is_blocked', true)->sum('nominal_anggaran'),
+            'item_blokir' => Anggaran::where('is_blocked', true)->count(),
         ];
 
-        $daftarKegiatan = [
-            '2899 - Neraca Produksi',
-            '2905 - Statistik Distribusi',
-            '2907 - Statistik Sosial',
-            '2901 - Statistik Produksi',
-            '2886 - Dukungan Manajemen',
-        ];
+        $daftarKegiatan = Anggaran::select('kode_kegiatan', DB::raw('MAX(kegiatan) as kegiatan'))
+            ->groupBy('kode_kegiatan')
+            ->orderBy('kode_kegiatan')
+            ->get();
 
-        $daftarTim = [
-            'Tim Neraca Produksi',
-            'Tim Statistik Sosial',
-            'Tim Statistik Distribusi',
-            'Tim Statistik Produksi',
-            'Tim IPDS',
-            'Subbag Umum',
-        ];
+        $daftarTim = TimKerja::orderBy('id')->get();
 
-        $itemsPok = [
-            [
-                'id' => 1,
-                'kode_mak' => '2899.BMA.006.051.A.521211',
-                'kegiatan' => '2899 - Neraca Produksi',
-                'akun' => '521211 Belanja Bahan',
-                'uraian' => 'Konsumsi fullday pelatihan petugas SKTNP',
-                'tim_pic' => 'Tim Neraca Produksi',
-                'volume' => '10 OK',
-                'harga_satuan' => 63400,
-                'pagu_awal' => 634000,
-                'terpakai' => 317000,
-                'sisa' => 317000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 2,
-                'kode_mak' => '2899.BMA.006.051.B.522151',
-                'kegiatan' => '2899 - Neraca Produksi',
-                'akun' => '522151 Belanja Jasa Profesi',
-                'uraian' => 'Honor pengajar petugas pelatihan SKTNP',
-                'tim_pic' => 'Tim Neraca Produksi',
-                'volume' => '18 OJP',
-                'harga_satuan' => 111000,
-                'pagu_awal' => 1998000,
-                'terpakai' => 1110000,
-                'sisa' => 888000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 3,
-                'kode_mak' => '2899.BMA.006.051.A.521211',
-                'kegiatan' => '2899 - Neraca Produksi',
-                'akun' => '521211 Belanja Bahan',
-                'uraian' => 'Perlengkapan pelatihan petugas (ATK & kit)',
-                'tim_pic' => 'Tim Neraca Produksi',
-                'volume' => '4 Set',
-                'harga_satuan' => 15000,
-                'pagu_awal' => 60000,
-                'terpakai' => 0,
-                'sisa' => 60000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 4,
-                'kode_mak' => '2899.BMA.006.052.C.524111',
-                'kegiatan' => '2899 - Neraca Produksi',
-                'akun' => '524111 Belanja Perjalanan Dinas Biasa',
-                'uraian' => 'Perjalanan konsultasi rekonsiliasi PDRB ke Provinsi',
-                'tim_pic' => 'Tim Neraca Produksi',
-                'volume' => '1 OP',
-                'harga_satuan' => 4098000,
-                'pagu_awal' => 4098000,
-                'terpakai' => 0,
-                'sisa' => 4098000,
-                'status' => 'Blokir (*)',
-            ],
-            [
-                'id' => 5,
-                'kode_mak' => '2907.BMA.004.051.A.521213',
-                'kegiatan' => '2907 - Statistik Sosial',
-                'akun' => '521213 Honor Output Kegiatan',
-                'uraian' => 'Honor petugas pencacahan lapangan Susenas Maret',
-                'tim_pic' => 'Tim Statistik Sosial',
-                'volume' => '45 OB',
-                'harga_satuan' => 1250000,
-                'pagu_awal' => 56250000,
-                'terpakai' => 42500000,
-                'sisa' => 13750000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 6,
-                'kode_mak' => '2905.BMA.009.051.A.524113',
-                'kegiatan' => '2905 - Statistik Distribusi',
-                'akun' => '524113 Belanja Perjalanan Dinas Dalam Kota',
-                'uraian' => 'Transpor lokal pencacahan Survei Harga Produsen (SHP)',
-                'tim_pic' => null,
-                'volume' => '32 OK',
-                'harga_satuan' => 150000,
-                'pagu_awal' => 4800000,
-                'terpakai' => 0,
-                'sisa' => 4800000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 7,
-                'kode_mak' => '2901.BMA.002.051.A.521211',
-                'kegiatan' => '2901 - Statistik Produksi',
-                'akun' => '521211 Belanja Bahan',
-                'uraian' => 'Penggandaan kuesioner & peta blok sensus Ubinan Padi',
-                'tim_pic' => null,
-                'volume' => '120 Eks',
-                'harga_satuan' => 25000,
-                'pagu_awal' => 3000000,
-                'terpakai' => 750000,
-                'sisa' => 2250000,
-                'status' => 'Aktif',
-            ],
-            [
-                'id' => 8,
-                'kode_mak' => '2886.EBA.994.002.A.523121',
-                'kegiatan' => '2886 - Dukungan Manajemen',
-                'akun' => '523121 Belanja Pemeliharaan Peralatan & Mesin',
-                'uraian' => 'Pemeliharaan server & jaringan intranet kantor BPS',
-                'tim_pic' => 'Tim IPDS',
-                'volume' => '1 Paket',
-                'harga_satuan' => 18500000,
-                'pagu_awal' => 18500000,
-                'terpakai' => 0,
-                'sisa' => 18500000,
-                'status' => 'Blokir (*)',
-            ],
-        ];
+        $query = Anggaran::with('tim');
+
+        if ($request->filled('kegiatan')) {
+            $query->where('kode_kegiatan', $request->string('kegiatan'));
+        }
+        if ($request->filled('tim')) {
+            if ($request->string('tim')->toString() === 'unmapped') {
+                $query->whereNull('tim_id');
+            } else {
+                $query->where('tim_id', $request->integer('tim'));
+            }
+        }
+        if ($request->filled('status')) {
+            if ($request->string('status')->toString() === 'aktif') {
+                $query->where('is_blocked', false);
+            } elseif ($request->string('status')->toString() === 'blokir') {
+                $query->where('is_blocked', true);
+            }
+        }
+        if ($request->filled('q')) {
+            $q = '%' . trim($request->string('q')->toString()) . '%';
+            $query->where(function ($sub) use ($q) {
+                $sub->where('kode_RO', 'like', $q)
+                    ->orWhere('kode_kegiatan', 'like', $q)
+                    ->orWhere('kode_belanja', 'like', $q)
+                    ->orWhere('kegiatan', 'like', $q)
+                    ->orWhere('belanja', 'like', $q)
+                    ->orWhere('detail_belanja', 'like', $q);
+            });
+        }
+
+        $itemsPok = $query->orderBy('id')->paginate(25)->withQueryString();
 
         return view('admin.anggaran.index', compact('ringkasan', 'daftarKegiatan', 'daftarTim', 'itemsPok'));
+    }
+
+    public function anggaranMapping(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'anggaran_ids' => ['required', 'array', 'min:1'],
+            'anggaran_ids.*' => ['integer', 'exists:anggaran,id'],
+            'tim_id' => ['required', 'integer', 'exists:tim_kerja,id'],
+        ]);
+
+        Anggaran::whereIn('id', $validated['anggaran_ids'])->update([
+            'tim_id' => $validated['tim_id'],
+        ]);
+
+        $tim = TimKerja::find($validated['tim_id']);
+        $count = count($validated['anggaran_ids']);
+
+        return back()->with('success', "{$count} item POK berhasil di-mapping ke {$tim->nama_tim}.");
+    }
+
+    public function anggaranToggleBlokir(Anggaran $anggaran): RedirectResponse
+    {
+        $anggaran->update(['is_blocked' => ! $anggaran->is_blocked]);
+        $statusLabel = $anggaran->is_blocked ? 'Blokir (*)' : 'Aktif';
+
+        return back()->with(
+            $anggaran->is_blocked ? 'warning' : 'success',
+            "Status item \"{$anggaran->detail_belanja}\" diperbarui menjadi {$statusLabel}."
+        );
     }
 
     /**
@@ -383,160 +417,114 @@ class ImoPrototypeController extends Controller
      */
     public function realisasi(): View
     {
-        $antreanPengajuan = [
-            [
-                'id' => 'PGJ-2026-041',
-                'tanggal' => '21 Nov 2026',
-                'tim' => 'Tim Neraca Produksi',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pelatihan Petugas SKTNP Triwulan IV',
-                'jumlah_item' => 3,
-                'total_nominal' => 2692000,
-                'status' => 'Menunggu Verifikasi',
-                'catatan' => '',
-                'rincian_mak' => [
-                    [
-                        'kode_mak' => '2899.BMA.006.051.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Konsumsi fullday pelatihan petugas SKTNP',
-                        'volume' => '10 OK',
-                        'harga' => 63400,
-                        'subtotal' => 634000,
-                    ],
-                    [
-                        'kode_mak' => '2899.BMA.006.051.B.522151',
-                        'akun' => '522151 Belanja Jasa Profesi',
-                        'uraian' => 'Honor pengajar petugas pelatihan',
-                        'volume' => '18 OJP',
-                        'harga' => 111000,
-                        'subtotal' => 1998000,
-                    ],
-                    [
-                        'kode_mak' => '2899.BMA.006.051.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Perlengkapan pelatihan petugas',
-                        'volume' => '4 Set',
-                        'harga' => 15000,
-                        'subtotal' => 60000,
-                    ],
-                ],
-            ],
-            [
-                'id' => 'PGJ-2026-040',
-                'tanggal' => '19 Nov 2026',
-                'tim' => 'Tim Statistik Sosial',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pengawasan Lapangan Susenas Kor & Modul',
-                'jumlah_item' => 2,
-                'total_nominal' => 6450000,
-                'status' => 'Disetujui',
-                'catatan' => 'Disetujui PPK, siap dicairkan Bendahara.',
-                'rincian_mak' => [
-                    [
-                        'kode_mak' => '2907.BMA.004.051.A.524113',
-                        'akun' => '524113 Perjalanan Dinas Dalam Kota',
-                        'uraian' => 'Transpor pengawasan lapangan Susenas 10 kecamatan',
-                        'volume' => '30 OK',
-                        'harga' => 150000,
-                        'subtotal' => 4500000,
-                    ],
-                    [
-                        'kode_mak' => '2907.BMA.004.051.B.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Konsumsi rapat evaluasi petugas lapangan',
-                        'volume' => '30 OK',
-                        'harga' => 65000,
-                        'subtotal' => 1950000,
-                    ],
-                ],
-            ],
-            [
-                'id' => 'PGJ-2026-039',
-                'tanggal' => '17 Nov 2026',
-                'tim' => 'Tim Statistik Distribusi',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pendataan Survei Harga Konsumen & Produsen',
-                'jumlah_item' => 2,
-                'total_nominal' => 3150000,
-                'status' => 'Menunggu Verifikasi',
-                'catatan' => '',
-                'rincian_mak' => [
-                    [
-                        'kode_mak' => '2905.BMA.009.051.A.524113',
-                        'akun' => '524113 Perjalanan Dinas Dalam Kota',
-                        'uraian' => 'Transpor lokal pencacahan SHK & SHP',
-                        'volume' => '18 OK',
-                        'harga' => 150000,
-                        'subtotal' => 2700000,
-                    ],
-                    [
-                        'kode_mak' => '2905.BMA.009.051.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Penggandaan daftar harga pasar',
-                        'volume' => '15 Paket',
-                        'harga' => 30000,
-                        'subtotal' => 450000,
-                    ],
-                ],
-            ],
-            [
-                'id' => 'PGJ-2026-038',
-                'tanggal' => '14 Nov 2026',
-                'tim' => 'Tim IPDS',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pengolahan Data & Pemutakhiran Peta Digital',
-                'jumlah_item' => 1,
-                'total_nominal' => 1850000,
-                'status' => 'Revisi',
-                'catatan' => 'Mohon sesuaikan jumlah volume ATK dengan RAB kegiatan.',
-                'rincian_mak' => [
-                    [
-                        'kode_mak' => '2897.BMA.001.051.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Tinta plotter & kertas A1 cetak peta blok sensus',
-                        'volume' => '1 Paket',
-                        'harga' => 1850000,
-                        'subtotal' => 1850000,
-                    ],
-                ],
-            ],
-            [
-                'id' => 'PGJ-2026-037',
-                'tanggal' => '10 Nov 2026',
-                'tim' => 'Subbag Umum',
-                'pengaju' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Rapat Koordinasi Evaluasi Kinerja Satker',
-                'jumlah_item' => 2,
-                'total_nominal' => 4200000,
-                'status' => 'Dicairkan',
-                'catatan' => 'Dana dicairkan via transfer UP Bendahara (11 Nov 2026).',
-                'rincian_mak' => [
-                    [
-                        'kode_mak' => '2886.EBA.994.001.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Konsumsi rapat koordinasi internal',
-                        'volume' => '40 OK',
-                        'harga' => 75000,
-                        'subtotal' => 3000000,
-                    ],
-                    [
-                        'kode_mak' => '2886.EBA.994.001.A.521211',
-                        'akun' => '521211 Belanja Bahan',
-                        'uraian' => 'Spanduk & penggandaan materi rakor',
-                        'volume' => '1 Paket',
-                        'harga' => 1200000,
-                        'subtotal' => 1200000,
-                    ],
-                ],
-            ],
+        $antreanPengajuan = PengajuanHonor::with(['tim', 'pegawai', 'details.anggaran', 'pembayaran'])
+            ->orderByRaw("CASE WHEN is_pending = 0 AND status IN ('Menunggu Verifikasi','Disetujui') THEN 0 WHEN is_pending = 1 THEN 1 ELSE 2 END")
+            ->orderBy('antrian')
+            ->orderByDesc('id')
+            ->get();
+
+        $ringkasan = [
+            'total_masuk' => $antreanPengajuan->sum('nominal'),
+            'jumlah_masuk' => $antreanPengajuan->count(),
+            'menunggu' => $antreanPengajuan->where('status', 'Menunggu Verifikasi')->where('is_pending', false)->count(),
+            'disetujui' => $antreanPengajuan->where('status', 'Disetujui')->count(),
+            'pending' => $antreanPengajuan->where('is_pending', true)->count(),
+            'dicairkan' => $antreanPengajuan->whereIn('status', ['Dicairkan', 'Selesai'])->count(),
         ];
 
-        return view('admin.realisasi.index', compact('antreanPengajuan'));
+        return view('admin.realisasi.index', compact('antreanPengajuan', 'ringkasan'));
+    }
+
+    public function realisasiSetujui(PengajuanHonor $pengajuan): RedirectResponse
+    {
+        if ($pengajuan->tahap < 4) {
+            $nextTahap = $pengajuan->tahap + 1;
+            $pengajuan->update([
+                'tahap' => $nextTahap,
+                'status' => $nextTahap >= 4 ? 'Disetujui' : 'Menunggu Verifikasi',
+                'is_pending' => false,
+                'pemilik_aksi' => null,
+            ]);
+            $label = PengajuanHonor::TAHAP_LABELS[$nextTahap] ?? 'Tahap Berikutnya';
+
+            return back()->with('success', "{$pengajuan->kode_pengajuan} naik ke Tahap {$nextTahap}/4 ({$label}).");
+        }
+
+        $pengajuan->update([
+            'status' => 'Disetujui',
+            'is_pending' => false,
+            'pemilik_aksi' => null,
+        ]);
+
+        return back()->with('success', "{$pengajuan->kode_pengajuan} disetujui dan siap dicairkan Bendahara.");
+    }
+
+    public function realisasiRevisi(Request $request, PengajuanHonor $pengajuan): RedirectResponse
+    {
+        $validated = $request->validate([
+            'catatan_revisi' => ['required', 'string', 'max:500'],
+        ]);
+
+        $pengajuan->update([
+            'status' => 'Revisi',
+            'is_pending' => true,
+            'pemilik_aksi' => 'tim',
+            'catatan_revisi' => $validated['catatan_revisi'],
+            'tgl_ditahan' => now(),
+        ]);
+
+        return back()->with('warning', "{$pengajuan->kode_pengajuan} dikeluarkan sementara dari antrian (Menunggu Perbaikan Tim).");
+    }
+
+    public function realisasiKembalikanAntrian(PengajuanHonor $pengajuan): RedirectResponse
+    {
+        $pengajuan->update([
+            'status' => $pengajuan->tahap >= 4 ? 'Disetujui' : 'Menunggu Verifikasi',
+            'is_pending' => false,
+            'pemilik_aksi' => null,
+            'revisi_ke' => $pengajuan->revisi_ke + 1,
+            'tgl_ditahan' => null,
+        ]);
+
+        return back()->with('success', "{$pengajuan->kode_pengajuan} (-R{$pengajuan->revisi_ke}) dikembalikan ke antrian pada tahap {$pengajuan->tahap_label}.");
+    }
+
+    public function realisasiCairkan(Request $request, PengajuanHonor $pengajuan): RedirectResponse
+    {
+        $validated = $request->validate([
+            'metode' => ['required', 'string', 'max:80'],
+            'no_referensi' => ['required', 'string', 'max:100'],
+        ]);
+
+        DB::transaction(function () use ($pengajuan, $validated) {
+            Pembayaran::updateOrCreate(
+                ['pengajuan_id' => $pengajuan->id],
+                [
+                    'tgl_pembayaran' => now()->toDateString(),
+                    'metode' => $validated['metode'],
+                    'no_referensi' => $validated['no_referensi'],
+                    'nominal_dicairkan' => $pengajuan->nominal,
+                    'keterangan' => "Pencairan via {$validated['metode']} (Ref: {$validated['no_referensi']})",
+                    'created_at' => now(),
+                ]
+            );
+
+            foreach ($pengajuan->details as $detail) {
+                if ($detail->anggaran) {
+                    $detail->anggaran->increment('realisasi_anggaran', (float) $detail->subtotal);
+                }
+            }
+
+            $pengajuan->update([
+                'status' => 'Dicairkan',
+                'tahap' => 4,
+                'antrian' => null,
+                'is_pending' => false,
+                'pemilik_aksi' => null,
+            ]);
+        });
+
+        return back()->with('success', "Dana {$pengajuan->kode_pengajuan} berhasil dicairkan! Status berpindah ke Menunggu SPJ.");
     }
 
     /**
@@ -544,132 +532,65 @@ class ImoPrototypeController extends Controller
      */
     public function spj(): View
     {
-        $daftarSpj = [
-            [
-                'id' => 'SPJ-2026-028',
-                'kode_pengajuan' => 'PGJ-2026-035',
-                'tim' => 'Tim Neraca Produksi',
-                'penanggung_jawab' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Pelatihan Petugas SKTNP Gelombang I',
-                'tgl_cair' => '05 Nov 2026',
-                'tgl_upload_spj' => '18 Nov 2026',
-                'nominal_pengajuan' => 2692000,
-                'realisasi_riil' => 2542000,
-                'sisa_kembalian' => 150000,
-                'status' => 'Menunggu Verifikasi',
-                'lampiran' => [
-                    ['nama' => 'Kuitansi_Konsumsi_SKTNP.pdf', 'jenis' => 'Kuitansi / Nota', 'ukuran' => '420 KB'],
-                    ['nama' => 'Daftar_Hadir_Peserta_SKTNP.pdf', 'jenis' => 'Daftar Hadir', 'ukuran' => '680 KB'],
-                    ['nama' => 'Dokumentasi_Pelatihan_SKTNP.jpg', 'jenis' => 'Foto Kegiatan', 'ukuran' => '1.2 MB'],
-                    ['nama' => 'Bukti_Transfer_Sisa_150rb.jpg', 'jenis' => 'Bukti Transfer Sisa', 'ukuran' => '210 KB'],
-                ],
-            ],
-            [
-                'id' => 'SPJ-2026-027',
-                'kode_pengajuan' => 'PGJ-2026-034',
-                'tim' => 'Tim Statistik Sosial',
-                'penanggung_jawab' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Briefing Petugas Pendataan Potensi Desa (Podes)',
-                'tgl_cair' => '02 Nov 2026',
-                'tgl_upload_spj' => '12 Nov 2026',
-                'nominal_pengajuan' => 5400000,
-                'realisasi_riil' => 5185000,
-                'sisa_kembalian' => 215000,
-                'status' => 'Menunggu Verifikasi',
-                'lampiran' => [
-                    ['nama' => 'Nota_Catering_Podes.pdf', 'jenis' => 'Kuitansi / Nota', 'ukuran' => '510 KB'],
-                    ['nama' => 'Absensi_Petugas_Podes.pdf', 'jenis' => 'Daftar Hadir', 'ukuran' => '740 KB'],
-                    ['nama' => 'Foto_Briefing_Podes.jpg', 'jenis' => 'Foto Kegiatan', 'ukuran' => '980 KB'],
-                    ['nama' => 'Bukti_Setor_Sisa_215rb.jpg', 'jenis' => 'Bukti Transfer Sisa', 'ukuran' => '195 KB'],
-                ],
-            ],
-            [
-                'id' => 'SPJ-2026-026',
-                'kode_pengajuan' => 'PGJ-2026-037',
-                'tim' => 'Subbag Umum',
-                'penanggung_jawab' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Rapat Koordinasi Evaluasi Kinerja Satker',
-                'tgl_cair' => '11 Nov 2026',
-                'tgl_upload_spj' => null,
-                'nominal_pengajuan' => 4200000,
-                'realisasi_riil' => 0,
-                'sisa_kembalian' => 0,
-                'status' => 'Belum Upload SPJ',
-                'lampiran' => [],
-            ],
-            [
-                'id' => 'SPJ-2026-025',
-                'kode_pengajuan' => 'PGJ-2026-030',
-                'tim' => 'Tim Statistik Produksi',
-                'penanggung_jawab' => 'Lorem Ipsum',
-                'avatar' => null,
-                'kegiatan' => 'Supervisi Lapangan Survei Ubinan Padi',
-                'tgl_cair' => '24 Okt 2026',
-                'tgl_upload_spj' => '03 Nov 2026',
-                'nominal_pengajuan' => 3600000,
-                'realisasi_riil' => 3600000,
-                'sisa_kembalian' => 0,
-                'status' => 'Selesai',
-                'lampiran' => [
-                    ['nama' => 'SPD_Ubinan_Padi.pdf', 'jenis' => 'Kuitansi / Nota', 'ukuran' => '615 KB'],
-                    ['nama' => 'Laporan_Perjadin.pdf', 'jenis' => 'Daftar Hadir', 'ukuran' => '480 KB'],
-                    ['nama' => 'Foto_Ubinan_Lapangan.jpg', 'jenis' => 'Foto Kegiatan', 'ukuran' => '1.4 MB'],
-                ],
-            ],
+        $daftarSpj = PengajuanHonor::with(['tim', 'pegawai', 'pembayaran', 'spj'])
+            ->whereIn('status', ['Dicairkan', 'Selesai'])
+            ->orderByDesc('id')
+            ->get();
+
+        $ringkasan = [
+            'total_dicairkan' => (float) $daftarSpj->sum('nominal'),
+            'jumlah_kegiatan' => $daftarSpj->count(),
+            'realisasi_riil' => (float) $daftarSpj->sum(fn ($p) => $p->spj?->realisasi_riil ?? 0),
+            'sisa_kembalian' => (float) $daftarSpj->sum(fn ($p) => $p->spj?->sisa_kembalian ?? 0),
+            'sudah_upload' => $daftarSpj->filter(fn ($p) => $p->spj !== null)->count(),
+            'menunggu_verif' => $daftarSpj->filter(fn ($p) => $p->spj && $p->spj->status_spj !== 'Selesai')->count(),
+            'belum_upload' => $daftarSpj->filter(fn ($p) => $p->spj === null)->count(),
         ];
 
-        return view('admin.spj.index', compact('daftarSpj'));
+        return view('admin.spj.index', compact('daftarSpj', 'ringkasan'));
+    }
+
+    public function spjVerifikasi(PengajuanHonor $pengajuan): RedirectResponse
+    {
+        if ($pengajuan->spj) {
+            $pengajuan->spj->update([
+                'status_spj' => 'Selesai',
+                'verified_at' => now(),
+            ]);
+        }
+
+        $pengajuan->update(['status' => 'Selesai']);
+
+        return back()->with('success', "SPJ {$pengajuan->kode_pengajuan} telah diverifikasi dan dinyatakan Selesai!");
     }
 
     /**
      * 4A. Sisi Pegawai: Dashboard Tim (/pegawai/dashboard)
      */
-    public function pegawaiDashboard(): View
+    public function pegawaiDashboard(Request $request): View
     {
-        $tim = [
-            'nama_tim' => 'Tim Neraca maganghub',
-            'ketua' => 'Lorem Ipsum',
-            'pagu_aktif' => 7073000,
-            'pagu_blokir' => 4098000,
-            'pengajuan_aktif_count' => 2,
-            'pengajuan_aktif_nominal' => 2692000,
-            'tagihan_spj_count' => 1,
-        ];
+        $semuaTim = TimKerja::orderBy('id')->get();
+        $activeTim = $semuaTim->firstWhere('id', $request->integer('tim_id'))
+            ?? $semuaTim->firstWhere('kode_tim', 'NP')
+            ?? $semuaTim->first();
 
-        $pengajuanTim = [
-            [
-                'id' => 'PGJ-2026-041',
-                'nama_kegiatan' => 'Pelatihan Petugas SKTNP Triwulan IV',
-                'tanggal' => '21 Nov 2026',
-                'nominal' => 2692000,
-                'step_index' => 4, // 0=Draft, 1=Diajukan, 2=Disetujui Bendahara, 3=Dana Dicairkan, 4=Menunggu SPJ, 5=Selesai
-                'status_label' => 'Menunggu SPJ',
-                'jatuh_tempo_spj' => '26 Nov 2026 (H-3)',
-                'catatan' => 'Dana telah ditransfer ke rekening penanggung jawab. Mohon unggah bukti SPJ paling lambat 5 hari kerja.',
-            ],
-            [
-                'id' => 'PGJ-2026-043',
-                'nama_kegiatan' => 'Rapat Rekonsiliasi Data PDRB Triwulan III',
-                'tanggal' => '22 Nov 2026',
-                'nominal' => 1268000,
-                'step_index' => 2, // Disetujui Bendahara
-                'status_label' => 'Disetujui Bendahara',
-                'jatuh_tempo_spj' => '-',
-                'catatan' => 'Pengajuan telah disetujui Bendahara dan sedang dijadwalkan untuk pencairan dana.',
-            ],
-            [
-                'id' => 'PGJ-2026-031',
-                'nama_kegiatan' => 'Pengumpulan Data Survei Khusus Perusahaan Swasta',
-                'tanggal' => '28 Okt 2026',
-                'nominal' => 3113000,
-                'step_index' => 5, // Selesai
-                'status_label' => 'Selesai',
-                'jatuh_tempo_spj' => 'Terverifikasi',
-                'catatan' => 'Seluruh berkas SPJ dan bukti pengembalian sisa Rp 0 telah diverifikasi selesai.',
-            ],
+        $anggaransTim = Anggaran::where('tim_id', $activeTim?->id)->get();
+        $pengajuanTim = PengajuanHonor::with(['details', 'pembayaran', 'spj'])
+            ->where('tim_id', $activeTim?->id)
+            ->orderByDesc('id')
+            ->get();
+
+        $tagihanSpj = $pengajuanTim->filter(fn ($p) => $p->status === 'Dicairkan' && ! $p->spj);
+
+        $tim = [
+            'id' => $activeTim?->id,
+            'nama_tim' => $activeTim?->nama_tim ?? 'Tim Kerja',
+            'kode_tim' => $activeTim?->kode_tim ?? 'TIM',
+            'pagu_aktif' => (float) $anggaransTim->where('is_blocked', false)->sum(fn ($a) => $a->sisa),
+            'pagu_blokir' => (float) $anggaransTim->where('is_blocked', true)->sum('nominal_anggaran'),
+            'pengajuan_aktif_count' => $pengajuanTim->whereNotIn('status', ['Selesai'])->count(),
+            'pengajuan_aktif_nominal' => (float) $pengajuanTim->whereNotIn('status', ['Selesai'])->sum('nominal'),
+            'tagihan_spj_count' => $tagihanSpj->count(),
         ];
 
         $steps = [
@@ -681,80 +602,164 @@ class ImoPrototypeController extends Controller
             ['label' => 'Selesai', 'icon' => 'bi-check-circle-fill'],
         ];
 
-        return view('pegawai.dashboard', compact('tim', 'pengajuanTim', 'steps'));
+        $pengajuanMenungguSpj = $pengajuanTim->where('status', 'Dicairkan')->values();
+
+        return view('pegawai.dashboard', compact('tim', 'semuaTim', 'pengajuanTim', 'tagihanSpj', 'steps', 'pengajuanMenungguSpj'));
+    }
+
+    public function pegawaiKirimPerbaikan(PengajuanHonor $pengajuan): RedirectResponse
+    {
+        $pengajuan->update([
+            'pemilik_aksi' => 'admin',
+            'catatan_revisi' => 'Perbaikan telah dikirim tim. Menunggu konfirmasi ulang Admin Keuangan.',
+        ]);
+
+        return back()->with('success', "Perbaikan {$pengajuan->kode_pengajuan} berhasil dikirim ke Admin Keuangan.");
     }
 
     /**
      * 4B. Sisi Pegawai: Form Pengajuan ala Keranjang E-Commerce (/pegawai/ajukan)
+     * Tanpa kode MAK/akun teknis pada tampilan.
      */
-    public function pegawaiAjukan(): View
+    public function pegawaiAjukan(Request $request): View
     {
+        $semuaTim = TimKerja::orderBy('id')->get();
+        $activeTim = $semuaTim->firstWhere('id', $request->integer('tim_id'))
+            ?? $semuaTim->firstWhere('kode_tim', 'NP')
+            ?? $semuaTim->first();
+
+        $daftarKebutuhan = Anggaran::where('tim_id', $activeTim?->id)
+            ->orderBy('is_blocked')
+            ->orderBy('id')
+            ->get();
+
         $tim = [
-            'nama_tim' => 'Tim Neraca Produksi',
-            'pagu_aktif' => 7073000,
-            'pagu_blokir' => 4098000,
+            'id' => $activeTim?->id,
+            'nama_tim' => $activeTim?->nama_tim ?? 'Tim Kerja',
+            'kode_tim' => $activeTim?->kode_tim ?? 'TIM',
+            'pagu_aktif' => (float) $daftarKebutuhan->where('is_blocked', false)->sum(fn ($a) => $a->sisa),
+            'pagu_blokir' => (float) $daftarKebutuhan->where('is_blocked', true)->sum('nominal_anggaran'),
         ];
 
-        // Sengaja TANPA kode MAK / Akun teknis agar ramah pengguna pegawai teknis
-        $daftarKebutuhan = [
-            [
-                'id' => 'item-1',
-                'nama' => 'Konsumsi Fullday Pelatihan SKTNP',
-                'kategori' => 'Konsumsi & Rapat',
-                'deskripsi' => 'Paket makan siang dan snack 2x peserta pelatihan petugas lapangan SKTNP.',
-                'satuan' => 'OK',
-                'tersedia' => 10,
-                'harga' => 63400,
-                'icon' => 'bi-cup-hot',
-                'diblokir' => false,
-                'alasan_blokir' => null,
-            ],
-            [
-                'id' => 'item-2',
-                'nama' => 'Honor Pengajar Petugas Pelatihan',
-                'kategori' => 'Jasa & Honorarium',
-                'deskripsi' => 'Honorarium instruktur daerah (Inda) / pengajar kelas pelatihan petugas SKTNP.',
-                'satuan' => 'OJP',
-                'tersedia' => 18,
-                'harga' => 111000,
-                'icon' => 'bi-person-video3',
-                'diblokir' => false,
-                'alasan_blokir' => null,
-            ],
-            [
-                'id' => 'item-3',
-                'nama' => 'Perlengkapan Pelatihan Petugas',
-                'kategori' => 'Perlengkapan & ATK',
-                'deskripsi' => 'Kit pelatihan berupa map, buku catatan, pulpen, dan tanda pengenal peserta.',
-                'satuan' => 'Set',
-                'tersedia' => 4,
-                'harga' => 15000,
-                'icon' => 'bi-bag-check',
-                'diblokir' => false,
-                'alasan_blokir' => null,
-            ],
-            [
-                'id' => 'item-4',
-                'nama' => 'Perjalanan Konsultasi ke Provinsi',
-                'kategori' => 'Perjalanan Dinas',
-                'deskripsi' => 'Tiket, penginapan, dan uang harian konsultasi rekonsiliasi PDRB ke BPS Provinsi Aceh.',
-                'satuan' => 'OP',
-                'tersedia' => 1,
-                'harga' => 4098000,
-                'icon' => 'bi-lock-fill',
-                'diblokir' => true,
-                'alasan_blokir' => 'Anggaran diblokir (*), tidak dapat diajukan',
-            ],
-        ];
+        $pengajuanMenungguSpj = PengajuanHonor::where('tim_id', $activeTim?->id)
+            ->where('status', 'Dicairkan')
+            ->orderByDesc('id')
+            ->get();
 
-        $pengajuanMenungguSpj = [
-            [
-                'id' => 'PGJ-2026-041',
-                'nama_kegiatan' => 'Pelatihan Petugas SKTNP Triwulan IV',
-                'nominal' => 2692000,
-            ],
-        ];
+        return view('pegawai.ajukan', compact('tim', 'semuaTim', 'daftarKebutuhan', 'pengajuanMenungguSpj'));
+    }
 
-        return view('pegawai.ajukan', compact('tim', 'daftarKebutuhan', 'pengajuanMenungguSpj'));
+    public function pegawaiStoreAjukan(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'tim_id' => ['required', 'integer', 'exists:tim_kerja,id'],
+            'nama_kegiatan' => ['required', 'string', 'max:150'],
+            'tgl_pelaksanaan' => ['required', 'date'],
+            'catatan' => ['nullable', 'string', 'max:500'],
+            'qty' => ['required', 'array'],
+            'qty.*' => ['integer', 'min:0'],
+        ]);
+
+        $tim = TimKerja::findOrFail($validated['tim_id']);
+        $selected = collect($validated['qty'])->filter(fn ($q) => (int) $q > 0);
+
+        if ($selected->isEmpty()) {
+            return back()->with('warning', 'Pilih minimal 1 item kebutuhan sebelum mengajukan.');
+        }
+
+        $pengajuan = DB::transaction(function () use ($validated, $tim, $selected) {
+            $nextAntrian = ((int) PengajuanHonor::where('is_pending', false)
+                ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
+                ->max('antrian')) + 1;
+
+            $ketuaNip = $tim->ketua_nip ?: 199809102021041001;
+            $pengajuan = PengajuanHonor::create([
+                'nip' => $ketuaNip,
+                'tim_id' => $tim->id,
+                'antrian' => $nextAntrian,
+                'tahap' => 1,
+                'nama_kegiatan' => $validated['nama_kegiatan'],
+                'tgl_pelaksanaan' => $validated['tgl_pelaksanaan'],
+                'nominal' => 0,
+                'status' => 'Menunggu Verifikasi',
+                'is_pending' => false,
+                'revisi_ke' => 0,
+                'catatan_revisi' => $validated['catatan'] ?? null,
+            ]);
+
+            $totalNominal = 0;
+            $anggarans = Anggaran::whereIn('id', $selected->keys())->get()->keyBy('id');
+
+            foreach ($selected as $angId => $qty) {
+                $ang = $anggarans->get($angId);
+                if (! $ang || $ang->is_blocked) {
+                    continue;
+                }
+                $volUse = min((int) $qty, max(0, $ang->volume_tersedia));
+                if ($volUse <= 0) {
+                    continue;
+                }
+                $sub = $volUse * (float) $ang->harga_satuan;
+                $totalNominal += $sub;
+
+                DetailAnggaran::create([
+                    'anggaran_id' => $ang->id,
+                    'id_pengajuanhonor' => $pengajuan->id,
+                    'volume_diajukan' => $volUse,
+                    'harga_satuan' => (float) $ang->harga_satuan,
+                    'subtotal' => $sub,
+                ]);
+
+                $ang->increment('terpakai', $sub);
+            }
+
+            $kode = $tim->kode_tim . '-' . str_pad((string) $pengajuan->id, 3, '0', STR_PAD_LEFT);
+            $pengajuan->update([
+                'kode_pengajuan' => $kode,
+                'nominal' => $totalNominal,
+            ]);
+
+            return $pengajuan;
+        });
+
+        return redirect()
+            ->route('pegawai.dashboard', ['tim_id' => $tim->id])
+            ->with('success', "Pengajuan {$pengajuan->kode_pengajuan} berhasil dikirim dan mendapat Nomor Antrian #" . str_pad((string) $pengajuan->antrian, 2, '0', STR_PAD_LEFT) . '!');
+    }
+
+    public function pegawaiUploadSpj(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'pengajuan_id' => ['required', 'integer', 'exists:pengajuan_honor,id'],
+            'realisasi_riil' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $pengajuan = PengajuanHonor::findOrFail($validated['pengajuan_id']);
+        $dicairkan = (float) $pengajuan->nominal;
+        $realisasi = min($dicairkan, (float) $validated['realisasi_riil']);
+        $sisa = max(0, $dicairkan - $realisasi);
+
+        $saveName = function (string $field, string $default) use ($request): string {
+            if ($request->hasFile($field)) {
+                return $request->file($field)->getClientOriginalName();
+            }
+
+            return $default;
+        };
+
+        Spj::updateOrCreate(
+            ['pengajuan_id' => $pengajuan->id],
+            [
+                'realisasi_riil' => $realisasi,
+                'sisa_kembalian' => $sisa,
+                'file_kuitansi' => $saveName('file_kuitansi', 'Kuitansi_' . $pengajuan->kode_pengajuan . '.pdf'),
+                'file_daftar_hadir' => $saveName('file_daftar_hadir', 'Daftar_Hadir_' . $pengajuan->kode_pengajuan . '.pdf'),
+                'file_foto' => $saveName('file_foto', 'Dokumentasi_' . $pengajuan->kode_pengajuan . '.jpg'),
+                'file_bukti_transfer_sisa' => $sisa > 0 ? $saveName('file_bukti_transfer', 'Bukti_Transfer_Sisa_' . $pengajuan->kode_pengajuan . '.jpg') : null,
+                'status_spj' => 'Menunggu Verifikasi',
+            ]
+        );
+
+        return back()->with('success', "Bukti SPJ {$pengajuan->kode_pengajuan} berhasil diunggah! Menunggu verifikasi Bendahara.");
     }
 }

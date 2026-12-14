@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>IMO — Integrated Management Organization | BPS Kabupaten Nagan Raya</title>
+    <title>IMO — Integrated Money Organization | BPS Kabupaten Nagan Raya</title>
 
     @include('layouts.partials.favicon')
 
@@ -273,7 +273,7 @@
                     </div>
                     <h1 class="hero-title">
                         IMO — <span class="text-integrated">Integrated</span>
-                        <span class="text-money">Management</span>
+                        <span class="text-money">Money  </span>
                         <span class="text-organization">Organization</span>
                         <span class="d-block text-white hero-title-sub">BPS Kabupaten Nagan Raya</span>
                     </h1>
@@ -293,15 +293,15 @@
 
                     <div class="hero-stats">
                         <div>
-                            <div class="hero-stat-value">Rp 7,68 M</div>
+                            <div class="hero-stat-value">Rp {{ number_format(($heroStats['total_pagu'] ?? 0) / 1000000000, 2, ',', '.') }} M</div>
                             <div class="hero-stat-label">Total Pagu POK TA 2026</div>
                         </div>
                         <div>
-                            <div class="hero-stat-value">18</div>
+                            <div class="hero-stat-value">{{ $heroStats['total_kegiatan'] ?? 0 }}</div>
                             <div class="hero-stat-label">Kegiatan Satuan Kerja</div>
                         </div>
                         <div>
-                            <div class="hero-stat-value">589</div>
+                            <div class="hero-stat-value">{{ $heroStats['total_item'] ?? 0 }}</div>
                             <div class="hero-stat-label">Item Detail Anggaran</div>
                         </div>
                     </div>
@@ -877,7 +877,7 @@
     <footer class="landing-footer">
         <div class="footer-top">
             <div class="footer-about">
-                <h3 style="color: #0B3B2D;">IMO — INTEGRATED MANAGEMENT ORGANIZATION</h3>
+                <h3 style="color: #0B3B2D;">IMO — INTEGRATED MONEY ORGANIZATION</h3>
                 <p>
                     Sistem informasi pengelolaan anggaran POK, pengajuan kegiatan, realisasi pencairan, dan
                     pertanggungjawaban SPJ di lingkungan Badan Pusat Statistik Kabupaten Nagan Raya.

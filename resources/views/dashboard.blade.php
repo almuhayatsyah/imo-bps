@@ -7,7 +7,7 @@
     <div class="page-header">
         <div>
             <h1 class="page-title">Anggaran Seluruh Kegiatan</h1>
-            <p class="page-subtitle">Ringkasan DIPA/POK dan realisasi anggaran BPS Kabupaten Nagan Raya TA 2026.</p>
+            <p class="page-subtitle">Ringkasan DIPA/POK dan realisasi anggaran BPS Kabupaten Nagan Raya TA 2026 (Data Live Database `imobps`).</p>
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
             <button type="button" id="date-picker-trigger" class="btn-date-picker">
@@ -28,8 +28,8 @@
             <div class="card alert-green-card">
                 <div>
                     <span class="alert-green-badge">Total Pagu POK TA 2026</span>
-                    <div class="alert-green-date">18 Kegiatan &bull; 589 Item Detail</div>
-                    <div class="stat-value-money mb-2">Rp 7.686.700.000</div>
+                    <div class="alert-green-date">{{ $ringkasan['total_kegiatan'] }} Kegiatan &bull; {{ $ringkasan['total_item'] }} Item Detail</div>
+                    <div class="stat-value-money mb-2">Rp {{ number_format($ringkasan['total_pagu'], 0, ',', '.') }}</div>
                 </div>
                 <a href="{{ route('anggaran.index') }}" class="alert-green-link">
                     Lihat Detail Anggaran <i class="bi bi-arrow-right"></i>
@@ -45,9 +45,9 @@
                         <span class="stat-label">Pagu Aktif Siap Cair</span>
                         <a href="{{ route('anggaran.index') }}" class="card-more-btn" title="Lihat"><i class="bi bi-arrow-up-right"></i></a>
                     </div>
-                    <div class="stat-value-money">Rp 7.421.001.000</div>
+                    <div class="stat-value-money">Rp {{ number_format($ringkasan['pagu_aktif'], 0, ',', '.') }}</div>
                     <span class="trend-badge trend-up">
-                        <i class="bi bi-check-circle"></i> 542 Item Aktif (96,5%)
+                        <i class="bi bi-check-circle"></i> {{ $ringkasan['item_aktif'] }} Item Aktif
                     </span>
                 </div>
                 <div class="sparkline-card-footer">
@@ -62,11 +62,11 @@
                 <div>
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="stat-label">Pagu Terblokir (*)</span>
-                        <a href="{{ route('anggaran.index') }}" class="card-more-btn" title="Lihat"><i class="bi bi-lock"></i></a>
+                        <a href="{{ route('anggaran.index', ['status' => 'blokir']) }}" class="card-more-btn" title="Lihat"><i class="bi bi-lock"></i></a>
                     </div>
-                    <div class="stat-value-money text-danger">Rp 265.697.000</div>
+                    <div class="stat-value-money text-danger">Rp {{ number_format($ringkasan['pagu_blokir'], 0, ',', '.') }}</div>
                     <span class="trend-badge trend-down">
-                        <i class="bi bi-lock-fill"></i> 47 Item Terkunci Sementara
+                        <i class="bi bi-lock-fill"></i> {{ $ringkasan['item_blokir'] }} Item Terkunci
                     </span>
                 </div>
                 <div class="sparkline-card-footer">
@@ -106,15 +106,18 @@
                 <div id="views-chart"></div>
                 <div class="chart-legends-container">
                     <div class="chart-legend-item">
-                        <span class="legend-dot bg-lime-accent"></span> Selesai (68%)
+                        <span class="legend-dot bg-lime-accent"></span> Selesai ({{ $chartData['status_percentages']['selesai'] ?? 0 }}%)
                     </div>
                     <div class="chart-legend-item">
-                        <span class="legend-dot bg-forest-light"></span> Proses (23%)
+                        <span class="legend-dot bg-forest-light"></span> Proses ({{ $chartData['status_percentages']['proses'] ?? 0 }}%)
                     </div>
                     <div class="chart-legend-item">
-                        <span class="legend-dot bg-brand-orange"></span> Revisi (16%)
+                        <span class="legend-dot bg-brand-orange"></span> Revisi ({{ $chartData['status_percentages']['revisi'] ?? 0 }}%)
                     </div>
                 </div>
+                <script>
+                    window.imoDashboardChart = @json($chartData ?? []);
+                </script>
             </div>
         </div>
     </div>
@@ -146,46 +149,41 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="table-order-id">PGJ-2026-041</td>
-                        <td>
-                            <div class="table-user-cell">
-                                <div class="table-user-avatar d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
-                                    <i class="bi bi-person fs-5"></i>
+                    @forelse ($pengajuanTerbaru as $row)
+                        @php
+                            $bClass = match ($row->status) {
+                                'Selesai', 'Dicairkan', 'Disetujui' => 'success',
+                                'Revisi' => 'failed',
+                                default => 'pending',
+                            };
+                        @endphp
+                        <tr>
+                            <td class="table-order-id">{{ $row->kode_pengajuan ?: ('PGJ-' . $row->id) }}</td>
+                            <td>
+                                <div class="table-user-cell">
+                                    <div class="table-user-avatar d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
+                                        <i class="bi bi-person fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="table-user-name">{{ $row->pegawai?->nama ?? 'Penanggung Jawab' }}</div>
+                                        <div class="table-user-sub">{{ $row->tim?->nama_tim ?? '-' }}</div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="table-user-name">Lorem Ipsum</div>
-                                    <div class="table-user-sub">Tim Neraca Produksi</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="table-product-name">Pelatihan Petugas SKTNP Triwulan IV</td>
-                        <td class="table-amount">Rp 2.692.000</td>
-                        <td><span class="badge-table pending">Menunggu Verifikasi</span></td>
-                        <td class="text-end">
-                            <a href="{{ route('realisasi.index') }}" class="table-btn-action" title="Buka Verifikasi"><i class="bi bi-eye"></i></a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="table-order-id">SPJ-2026-028</td>
-                        <td>
-                            <div class="table-user-cell">
-                                <div class="table-user-avatar d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
-                                    <i class="bi bi-person fs-5"></i>
-                                </div>
-                                <div>
-                                    <div class="table-user-name">Lorem Ipsum</div>
-                                    <div class="table-user-sub">Tim Statistik Sosial</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="table-product-name">Briefing Petugas Pendataan Potensi Desa (Podes)</td>
-                        <td class="table-amount">Rp 5.400.000</td>
-                        <td><span class="badge-table success">SPJ Siap Periksa</span></td>
-                        <td class="text-end">
-                            <a href="{{ route('spj.index') }}" class="table-btn-action" title="Periksa SPJ"><i class="bi bi-file-earmark-check"></i></a>
-                        </td>
-                    </tr>
+                            </td>
+                            <td class="table-product-name" style="white-space:normal;">{{ $row->nama_kegiatan }}</td>
+                            <td class="table-amount">Rp {{ number_format($row->nominal, 0, ',', '.') }}</td>
+                            <td><span class="badge-table {{ $bClass }}">{{ $row->status }}</span></td>
+                            <td class="text-end">
+                                <a href="{{ in_array($row->status, ['Dicairkan', 'Selesai']) ? route('spj.index') : route('realisasi.index') }}" class="table-btn-action" title="Buka">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted small">Belum ada pengajuan tercatat.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

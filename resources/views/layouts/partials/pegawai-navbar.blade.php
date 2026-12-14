@@ -26,7 +26,7 @@
     <!-- Right Navbar -->
     <div class="navbar-actions">
         <button type="button" class="btn-custom btn-custom-outline-danger btn-custom-sm d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#modalUploadSpj">
-            <i class="bi bi-cloud-upload"></i> Upload SPJ (1)
+            <i class="bi bi-cloud-upload"></i> Upload SPJ{{ ($pegawaiTagihanSpjCount ?? 0) > 0 ? ' (' . $pegawaiTagihanSpjCount . ')' : '' }}
         </button>
 
         <div class="dropdown">
@@ -34,11 +34,11 @@
                 <div class="navbar-profile-img d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
                     <i class="bi bi-person fs-5"></i>
                 </div>
-                <span class="navbar-profile-name d-none d-sm-inline">Lorem Ipsum</span>
+                <span class="navbar-profile-name d-none d-sm-inline">{{ $navTimAktifNama ?? 'Tim Kerja BPS' }}</span>
                 <i class="bi bi-chevron-down navbar-profile-caret d-none d-sm-inline"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
-                <li><h6 class="dropdown-header">Lorem Ipsum</h6></li>
+                <li><h6 class="dropdown-header">{{ $navTimAktifNama ?? 'Tim Kerja BPS' }}</h6></li>
                 <li>
                     <a class="dropdown-item" href="{{ route('dashboard') }}">
                         <i class="bi bi-arrow-left-right"></i> Mode Admin Keuangan

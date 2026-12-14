@@ -53,7 +53,9 @@
                    class="sidebar-menu-link {{ $realisasiActive ? 'active' : '' }}">
                     <i class="bi bi-cash-coin"></i>
                     <span>Realisasi Anggaran</span>
-                    <span class="sidebar-menu-badge">2</span>
+                    @if (($navAntreanCount ?? 0) > 0)
+                        <span class="sidebar-menu-badge">{{ $navAntreanCount }}</span>
+                    @endif
                 </a>
 
                 <div class="collapse {{ $realisasiActive ? 'show' : '' }}" id="submenuRealisasi">
@@ -125,8 +127,8 @@
             <i class="bi bi-person fs-5"></i>
         </div>
         <div class="sidebar-profile-info">
-            <div class="sidebar-profile-name">Lorem Ipsum</div>
-            <div class="sidebar-profile-email">Lorem Ipsum Dolor</div>
+            <div class="sidebar-profile-name">Admin Keuangan</div>
+            <div class="sidebar-profile-email">BPS Kab. Nagan Raya</div>
         </div>
     </div>
 </aside>

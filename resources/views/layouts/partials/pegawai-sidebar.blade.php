@@ -34,7 +34,9 @@
                 <a href="#" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalUploadSpj">
                     <i class="bi bi-cloud-arrow-up-fill"></i>
                     <span>Upload Bukti SPJ</span>
-                    <span class="sidebar-menu-badge">1</span>
+                    @if (($pegawaiTagihanSpjCount ?? 0) > 0)
+                        <span class="sidebar-menu-badge">{{ $pegawaiTagihanSpjCount }}</span>
+                    @endif
                 </a>
             </li>
         </ul>
@@ -71,8 +73,8 @@
             <i class="bi bi-person fs-5"></i>
         </div>
         <div class="sidebar-profile-info">
-            <div class="sidebar-profile-name">Lorem Ipsum</div>
-            <div class="sidebar-profile-email">Lorem Ipsum Dolor</div>
+            <div class="sidebar-profile-name">{{ $navTimAktifNama ?? 'Tim Kerja BPS' }}</div>
+            <div class="sidebar-profile-email">Kode Tim: {{ $navTimAktifKode ?? '-' }}</div>
         </div>
     </div>
 </aside>

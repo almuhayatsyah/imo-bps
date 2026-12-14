@@ -42,17 +42,29 @@ document.addEventListener('DOMContentLoaded', function () {
     // -----------------------------------------------------------------
     // 2. Revenue Chart (Vertical Bar Chart - Income vs Expenses)
     // -----------------------------------------------------------------
+    const chartData = window.imoDashboardChart || {};
+
     const revenueChartEl = document.querySelector('#revenue-chart');
     if (revenueChartEl) {
+        const monthlyLabels = Array.isArray(chartData.monthly_labels) && chartData.monthly_labels.length
+            ? chartData.monthly_labels
+            : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu'];
+        const monthlyPengajuan = Array.isArray(chartData.monthly_pengajuan) && chartData.monthly_pengajuan.length
+            ? chartData.monthly_pengajuan
+            : [0, 0, 0, 0, 0, 0, 0, 0];
+        const monthlyRealisasi = Array.isArray(chartData.monthly_realisasi) && chartData.monthly_realisasi.length
+            ? chartData.monthly_realisasi
+            : [0, 0, 0, 0, 0, 0, 0, 0];
+
         const revenueChartOptions = {
             series: [
                 {
-                    name: 'Income',
-                    data: [44, 55, 41, 67, 52, 70, 61, 85]
+                    name: 'Pengajuan',
+                    data: monthlyPengajuan
                 },
                 {
-                    name: 'Expenses',
-                    data: [23, 33, 30, 48, 34, 45, 40, 45]
+                    name: 'Dicairkan',
+                    data: monthlyRealisasi
                 }
             ],
             chart: {
@@ -67,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 fontFamily: 'Plus Jakarta Sans, sans-serif'
             },
-            colors: ['#072F1F', '#B4F105'], // Dark Green (Income), Lime Green (Expenses)
+            colors: ['#072F1F', '#B4F105'], // Dark Green (Pengajuan), Lime Green (Dicairkan)
             states: {
                 hover: {
                     filter: {
@@ -114,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             },
             xaxis: {
-                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                categories: monthlyLabels,
                 labels: {
                     style: {
                         colors: '#6C7E75',
@@ -140,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
             tooltip: {
                 y: {
                     formatter: function (val) {
-                        return "$ " + val + ".000";
+                        return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
                     }
                 },
                 theme: 'dark'
@@ -152,19 +164,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // -----------------------------------------------------------------
-    // 3. Total View Performance Chart (Donut Chart)
+    // 3. Status Pengajuan Chart (Donut Chart)
     // -----------------------------------------------------------------
     const viewsChartEl = document.querySelector('#views-chart');
     if (viewsChartEl) {
+        const statusTotal = Number(chartData.status_total || 0);
+        const statusCounts = Array.isArray(chartData.status_counts) ? chartData.status_counts : [0, 0, 0];
+        const hasStatusData = statusTotal > 0;
+
         const viewsChartOptions = {
-            series: [68, 23, 16], // View Count (68%), Percentage (23%), Sales (16%)
+            series: hasStatusData ? statusCounts : [1],
             chart: {
                 type: 'donut',
                 height: 250,
                 fontFamily: 'Plus Jakarta Sans, sans-serif'
             },
-            labels: ['View Count', 'Percentage', 'Sales'],
-            colors: ['#B4F105', '#051C12', '#F97316'], // Lime, Forest Dark, Orange
+            labels: hasStatusData ? ['Selesai', 'Proses', 'Revisi'] : ['Belum Ada Data'],
+            colors: hasStatusData ? ['#B4F105', '#051C12', '#F97316'] : ['#E2E8F0'],
             states: {
                 hover: {
                     filter: {
@@ -194,22 +210,22 @@ document.addEventListener('DOMContentLoaded', function () {
                             },
                             value: {
                                 show: true,
-                                fontSize: '26px',
+                                fontSize: '24px',
                                 fontWeight: 800,
                                 color: '#0B130F',
                                 offsetY: 8,
                                 formatter: function (val) {
-                                    return val + "%";
+                                    return hasStatusData ? String(val) : '0';
                                 }
                             },
                             total: {
                                 show: true,
-                                label: 'Total Count',
+                                label: 'Total Pengajuan',
                                 fontSize: '11px',
                                 fontWeight: 500,
                                 color: '#6C7E75',
-                                formatter: function (w) {
-                                    return '565K';
+                                formatter: function () {
+                                    return String(statusTotal);
                                 }
                             }
                         }
@@ -217,7 +233,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             },
             tooltip: {
-                theme: 'dark'
+                enabled: hasStatusData,
+                theme: 'dark',
+                y: {
+                    formatter: function (val) {
+                        return val + ' pengajuan';
+                    }
+                }
             }
         };
 
@@ -226,12 +248,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // -----------------------------------------------------------------
-    // 4. Sparkline Charts (Net Income & Total Return)
+    // 4. Sparkline Charts (Pagu Aktif & Pagu Blokir)
     // -----------------------------------------------------------------
+    const sparkAktif = Array.isArray(chartData.spark_aktif) && chartData.spark_aktif.length
+        ? chartData.spark_aktif
+        : [0, 0, 0, 0, 0, 0];
+    const sparkBlokir = Array.isArray(chartData.spark_blokir) && chartData.spark_blokir.length
+        ? chartData.spark_blokir
+        : [0, 0, 0, 0, 0, 0];
+
     const incomeSparkOptions = {
         series: [{
-            name: 'Net Income',
-            data: [45, 51, 46, 58, 50, 62, 55, 72, 65, 79, 70, 85]
+            name: 'Pagu Aktif',
+            data: sparkAktif
         }],
         chart: {
             type: 'area',
@@ -258,8 +287,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 show: false
             },
             y: {
+                formatter: function (val) {
+                    return 'Rp ' + Number(val || 0).toLocaleString('id-ID') + ' Jt';
+                },
                 title: {
-                    formatter: function (seriesName) {
+                    formatter: function () {
                         return '';
                     }
                 }
@@ -272,8 +304,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const returnSparkOptions = {
         series: [{
-            name: 'Total Return',
-            data: [50, 48, 55, 45, 40, 38, 42, 35, 30, 28, 32, 24]
+            name: 'Pagu Blokir',
+            data: sparkBlokir
         }],
         chart: {
             type: 'area',
@@ -300,8 +332,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 show: false
             },
             y: {
+                formatter: function (val) {
+                    return 'Rp ' + Number(val || 0).toLocaleString('id-ID') + ' Jt';
+                },
                 title: {
-                    formatter: function (seriesName) {
+                    formatter: function () {
                         return '';
                     }
                 }

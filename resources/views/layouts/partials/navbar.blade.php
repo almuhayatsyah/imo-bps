@@ -65,7 +65,9 @@
         <div class="dropdown">
             <button type="button" class="navbar-action-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
                 <i class="bi bi-bell"></i>
-                <span class="navbar-action-badge"></span>
+                @if (!empty($navNotifikasi))
+                    <span class="navbar-action-badge"></span>
+                @endif
             </button>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-notification p-0">
                 <div class="notification-header">
@@ -73,25 +75,22 @@
                     <button type="button" class="btn-clear-all" onclick="showImoToast('Semua notifikasi ditandai telah dibaca.', 'info')">Tandai Dibaca</button>
                 </div>
                 <div class="notification-list">
-                    <a href="{{ route('realisasi.index') }}" class="notification-item">
-                        <div class="notification-icon bg-lime-accent text-dark">
-                            <i class="bi bi-send-check"></i>
+                    @forelse (($navNotifikasi ?? []) as $notif)
+                        <a href="{{ $notif['route'] }}" class="notification-item">
+                            <div class="notification-icon bg-light text-dark">
+                                <i class="bi {{ $notif['icon'] }}"></i>
+                            </div>
+                            <div class="notification-content">
+                                <p class="notification-text mb-0"><strong>{{ $notif['title'] }}</strong> &mdash; {{ $notif['subtitle'] }}</p>
+                                <span class="notification-time">{{ $notif['time'] }}</span>
+                            </div>
+                        </a>
+                    @empty
+                        <div class="p-4 text-center text-muted small">
+                            <i class="bi bi-bell-slash d-block fs-4 mb-1 opacity-50"></i>
+                            Belum ada aktivitas pengajuan terbaru.
                         </div>
-                        <div class="notification-content">
-                            <p class="notification-text"><strong>Tim Neraca Produksi</strong> mengajukan dana SKTNP Rp 2.692.000.</p>
-                            <span class="notification-time">10 menit yang lalu</span>
-                        </div>
-                        <span class="notification-unread-dot"></span>
-                    </a>
-                    <a href="{{ route('spj.index') }}" class="notification-item">
-                        <div class="notification-icon bg-forest-medium text-white">
-                            <i class="bi bi-file-earmark-check"></i>
-                        </div>
-                        <div class="notification-content">
-                            <p class="notification-text"><strong>Tim Statistik Sosial</strong> mengunggah berkas SPJ Podes.</p>
-                            <span class="notification-time">1 jam yang lalu</span>
-                        </div>
-                    </a>
+                    @endforelse
                 </div>
                 <a href="{{ route('realisasi.index') }}" class="notification-footer">Lihat Semua Antrean</a>
             </div>
@@ -103,11 +102,11 @@
                 <div class="navbar-profile-img d-flex align-items-center justify-content-center" style="background-color:#e9efef;color:#94a3b8;">
                     <i class="bi bi-person fs-5"></i>
                 </div>
-                <span class="navbar-profile-name d-none d-sm-inline">Lorem Ipsum</span>
+                <span class="navbar-profile-name d-none d-sm-inline">Admin Keuangan</span>
                 <i class="bi bi-chevron-down navbar-profile-caret d-none d-sm-inline"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile">
-                <li><h6 class="dropdown-header">Lorem Ipsum</h6></li>
+                <li><h6 class="dropdown-header">Pengelola Keuangan BPS</h6></li>
                 <li>
                     <a class="dropdown-item" href="{{ route('pegawai.dashboard') }}">
                         <i class="bi bi-arrow-left-right"></i> Mode Pegawai Tim
