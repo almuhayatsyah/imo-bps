@@ -11,7 +11,9 @@ Route::get('/login', [ImoPrototypeController::class, 'login'])->name('login');
 Route::get('/dashboard', [ImoPrototypeController::class, 'dashboard'])->name('dashboard');
 
 Route::get('/anggaran', [ImoPrototypeController::class, 'anggaran'])->name('anggaran.index');
+Route::get('/anggaran/mapping', [ImoPrototypeController::class, 'anggaranMappingPage'])->name('anggaran.mapping.index');
 Route::post('/anggaran/mapping', [ImoPrototypeController::class, 'anggaranMapping'])->name('anggaran.mapping');
+Route::post('/anggaran/mapping/group', [ImoPrototypeController::class, 'anggaranMappingGroup'])->name('anggaran.mapping.group');
 Route::patch('/anggaran/{anggaran}/toggle-blokir', [ImoPrototypeController::class, 'anggaranToggleBlokir'])->name('anggaran.toggle-blokir');
 
 Route::get('/realisasi', [ImoPrototypeController::class, 'realisasi'])->name('realisasi.index');

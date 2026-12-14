@@ -401,6 +401,198 @@ class ImoPrototypeController extends Controller
         return back()->with('success', "{$count} item POK berhasil di-mapping ke {$tim->nama_tim}.");
     }
 
+    /**
+     * 2B. Sisi Admin: Halaman Khusus Mapping Tim PIC Berbasis Grup Kegiatan & RO (/anggaran/mapping)
+     */
+    public function anggaranMappingPage(Request $request): View
+    {
+        $daftarTim = TimKerja::orderBy('id')->get();
+        $allAnggaran = Anggaran::with('tim')
+            ->orderBy('kode_kegiatan')
+            ->orderBy('kode_RO')
+            ->orderBy('id')
+            ->get();
+
+        $ringkasan = [
+            'total_item' => $allAnggaran->count(),
+            'total_pagu' => (float) $allAnggaran->sum('nominal_anggaran'),
+            'mapped_item' => $allAnggaran->whereNotNull('tim_id')->count(),
+            'mapped_pagu' => (float) $allAnggaran->whereNotNull('tim_id')->sum('nominal_anggaran'),
+            'unmapped_item' => $allAnggaran->whereNull('tim_id')->count(),
+            'unmapped_pagu' => (float) $allAnggaran->whereNull('tim_id')->sum('nominal_anggaran'),
+        ];
+
+        $timStats = $daftarTim->map(function ($tim) use ($allAnggaran) {
+            $items = $allAnggaran->where('tim_id', $tim->id);
+            return [
+                'id' => $tim->id,
+                'kode_tim' => $tim->kode_tim,
+                'nama_tim' => $tim->nama_tim,
+                'item_count' => $items->count(),
+                'total_pagu' => (float) $items->sum('nominal_anggaran'),
+                'pagu_aktif' => (float) $items->where('is_blocked', false)->sum('nominal_anggaran'),
+                'item_blokir' => $items->where('is_blocked', true)->count(),
+            ];
+        })->values();
+
+        $daftarKegiatan = $allAnggaran
+            ->groupBy('kode_kegiatan')
+            ->map(function ($items, $kodeKeg) {
+                $first = $items->first();
+                return [
+                    'kode_kegiatan' => $kodeKeg,
+                    'kegiatan' => $first->kegiatan,
+                    'total_item' => $items->count(),
+                    'unmapped_count' => $items->whereNull('tim_id')->count(),
+                    'total_pagu' => (float) $items->sum('nominal_anggaran'),
+                ];
+            })
+            ->values();
+
+        $roGroups = $allAnggaran
+            ->groupBy(fn ($item) => ($item->kode_kegiatan ?: '-') . '||' . ($item->kode_RO ?: '-'))
+            ->map(function ($items) {
+                $first = $items->first();
+                $totalItem = $items->count();
+                $unmappedCount = $items->whereNull('tim_id')->count();
+                $mappedCount = $totalItem - $unmappedCount;
+
+                $statusMapping = match (true) {
+                    $mappedCount === 0 => 'unmapped',
+                    $unmappedCount === 0 => 'complete',
+                    default => 'partial',
+                };
+
+                $timBreakdown = $items->groupBy(fn ($i) => $i->tim_id ? (string) $i->tim_id : 'unmapped')
+                    ->map(function ($sub, $key) {
+                        return [
+                            'tim_id' => $key === 'unmapped' ? null : (int) $key,
+                            'nama_tim' => $key === 'unmapped' ? 'Belum Di-mapping' : ($sub->first()->tim->nama_tim ?? 'Tim'),
+                            'kode_tim' => $key === 'unmapped' ? 'UNMAPPED' : ($sub->first()->tim->kode_tim ?? 'TIM'),
+                            'count' => $sub->count(),
+                            'pagu' => (float) $sub->sum('nominal_anggaran'),
+                        ];
+                    })
+                    ->sortBy(fn ($b) => $b['tim_id'] === null ? 0 : 1)
+                    ->values();
+
+                return [
+                    'group_key' => md5(($first->kode_kegiatan ?: '-') . '||' . ($first->kode_RO ?: '-')),
+                    'kode_kegiatan' => $first->kode_kegiatan ?: '-',
+                    'kegiatan' => $first->kegiatan ?: '-',
+                    'kode_RO' => $first->kode_RO ?: '',
+                    'ro' => $first->ro ?: ($first->komponen ?: $first->kegiatan),
+                    'total_item' => $totalItem,
+                    'mapped_count' => $mappedCount,
+                    'unmapped_count' => $unmappedCount,
+                    'total_pagu' => (float) $items->sum('nominal_anggaran'),
+                    'status_mapping' => $statusMapping,
+                    'tim_breakdown' => $timBreakdown,
+                    'items' => $items->values(),
+                ];
+            })
+            ->values();
+
+        $filterStatus = $request->string('status_mapping')->toString();
+        $filterKegiatan = $request->string('kegiatan')->toString();
+        $filterTim = $request->string('tim')->toString();
+        $filterQ = trim($request->string('q')->toString());
+
+        $filteredGroups = $roGroups->filter(function ($group) use ($filterStatus, $filterKegiatan, $filterTim, $filterQ) {
+            if ($filterStatus === 'unmapped' && $group['unmapped_count'] === 0) {
+                return false;
+            }
+            if ($filterStatus === 'partial' && $group['status_mapping'] !== 'partial') {
+                return false;
+            }
+            if ($filterStatus === 'complete' && $group['status_mapping'] !== 'complete') {
+                return false;
+            }
+            if ($filterKegiatan !== '' && $group['kode_kegiatan'] !== $filterKegiatan) {
+                return false;
+            }
+            if ($filterTim === 'unmapped' && $group['unmapped_count'] === 0) {
+                return false;
+            }
+            if ($filterTim !== '' && $filterTim !== 'unmapped') {
+                $hasTim = $group['items']->contains(fn ($i) => (string) $i->tim_id === $filterTim);
+                if (! $hasTim) {
+                    return false;
+                }
+            }
+            if ($filterQ !== '') {
+                $needle = mb_strtolower($filterQ);
+                $haystack = mb_strtolower(
+                    $group['kode_kegiatan'] . ' ' .
+                    $group['kegiatan'] . ' ' .
+                    $group['kode_RO'] . ' ' .
+                    $group['ro'] . ' ' .
+                    $group['items']->map(fn ($i) => $i->komponen . ' ' . $i->detail_belanja . ' ' . $i->belanja)->implode(' ')
+                );
+                if (! str_contains($haystack, $needle)) {
+                    return false;
+                }
+            }
+
+            return true;
+        })->values();
+
+        return view('admin.anggaran.mapping', compact(
+            'ringkasan',
+            'timStats',
+            'daftarTim',
+            'daftarKegiatan',
+            'filteredGroups',
+            'filterStatus',
+            'filterKegiatan',
+            'filterTim',
+            'filterQ'
+        ));
+    }
+
+    public function anggaranMappingGroup(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'scope' => ['required', 'in:ro,kegiatan'],
+            'kode_kegiatan' => ['required', 'string', 'max:50'],
+            'kode_RO' => ['nullable', 'string', 'max:50'],
+            'tim_id' => ['required', 'integer', 'exists:tim_kerja,id'],
+            'mode' => ['required', 'in:unmapped_only,overwrite_all'],
+        ]);
+
+        $query = Anggaran::where('kode_kegiatan', $validated['kode_kegiatan']);
+
+        if ($validated['scope'] === 'ro') {
+            $kodeRo = trim((string) ($validated['kode_RO'] ?? ''));
+            if ($kodeRo !== '') {
+                $query->where('kode_RO', $kodeRo);
+            } else {
+                $query->where(function ($q) {
+                    $q->whereNull('kode_RO')->orWhere('kode_RO', '');
+                });
+            }
+        }
+
+        if ($validated['mode'] === 'unmapped_only') {
+            $query->whereNull('tim_id');
+        }
+
+        $updated = $query->update([
+            'tim_id' => $validated['tim_id'],
+        ]);
+
+        $tim = TimKerja::findOrFail($validated['tim_id']);
+        $targetLabel = $validated['scope'] === 'kegiatan'
+            ? "Kegiatan {$validated['kode_kegiatan']}"
+            : "RO " . ($validated['kode_RO'] ?: $validated['kode_kegiatan']);
+
+        if ($updated === 0) {
+            return back()->with('warning', "Tidak ada item yang diperbarui pada {$targetLabel} (semua item sudah memiliki Tim PIC atau gunakan mode Timpa Semua).");
+        }
+
+        return back()->with('success', "{$updated} item pada {$targetLabel} berhasil di-mapping ke {$tim->nama_tim}.");
+    }
+
     public function anggaranToggleBlokir(Anggaran $anggaran): RedirectResponse
     {
         $anggaran->update(['is_blocked' => ! $anggaran->is_blocked]);

@@ -37,7 +37,11 @@
                                 Lihat Anggaran (POK)
                             </a>
                         </li>
-                        <li><a href="{{ route('anggaran.index') }}" class="sidebar-submenu-link">Mapping Tim PIC</a></li>
+                        <li>
+                            <a href="{{ route('anggaran.mapping.index') }}" class="sidebar-submenu-link {{ request()->routeIs('anggaran.mapping.*') ? 'text-white fw-bold' : '' }}">
+                                Mapping Tim PIC
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </li>
