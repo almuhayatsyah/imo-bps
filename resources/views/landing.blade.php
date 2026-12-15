@@ -741,8 +741,8 @@
 
             {{-- Tingkat 1 (Atas): Project Manager --}}
             @if ($projectManager)
-                <div class="row justify-content-center mb-4">
-                    <div class="col-md-8 col-lg-5">
+                <div class="row g-4 justify-content-center mb-4">
+                    <div class="col-md-6 col-lg-4">
                         <div class="dev-card dev-card-pm">
                             <div class="team-avatar-ring">
                                 @if (!empty($projectManager['foto']))
@@ -761,7 +761,7 @@
                                 <span>{{ $projectManager['urutan'] }}</span> &bull; <span>{{ $projectManager['peran'] }}</span>
                             </span>
 
-                            <h5 class="fw-bold mb-1" style="font-size: 1.12rem; color: var(--text-main);">{{ $projectManager['nama'] }}</h5>
+                            <h5 class="fw-bold mb-1" style="font-size: 1.08rem; color: var(--text-main);">{{ $projectManager['nama'] }}</h5>
                             <div class="small fw-semibold mb-3" style="color: #0B3B2D;">{{ $projectManager['divisi'] }}</div>
 
                             <p class="small text-muted mb-4" style="line-height: 1.65;">{{ $projectManager['deskripsi'] }}</p>

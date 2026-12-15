@@ -24,13 +24,6 @@
             </li>
 
             <li class="sidebar-menu-item">
-                <a href="{{ route('pegawai.dashboard') }}#status-pengajuan" class="sidebar-menu-link">
-                    <i class="bi bi-signpost-split-fill"></i>
-                    <span>Status Pengajuan</span>
-                </a>
-            </li>
-
-            <li class="sidebar-menu-item">
                 <a href="#" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalUploadSpj">
                     <i class="bi bi-cloud-arrow-up-fill"></i>
                     <span>Upload Bukti SPJ</span>

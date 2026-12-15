@@ -118,7 +118,7 @@ class ImoPrototypeController extends Controller
             [
                 'urutan' => '03',
                 'nama' => 'Nadia Pramesti, S.Kom',
-                'peran' => 'Database Developer',
+                'peran' => 'Database Administrator',
                 'divisi' => 'Pranata Komputer — MagangHub BPS Nagan Raya',
                 'icon' => 'bi-database-fill-gear',
                 'deskripsi' => 'Menyusun pemodelan basis data anggaran DIPA/POK, struktur relasi kode MAK, pemetaan tim kerja, serta integritas data realisasi.',
